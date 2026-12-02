@@ -1,0 +1,164 @@
+import os
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
+
+import psycopg
+from streamlit.testing.v1 import AppTest
+
+from query_runner import MAX_ROWS, run_query, unique_names
+from questions import BASIC_SQL_QUESTIONS, QuestionSet
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class AppTests(unittest.TestCase):
+    def test_older_question_objects_render_without_new_optional_fields(self):
+        legacy = SimpleNamespace(**{key: value for key, value in vars(BASIC_SQL_QUESTIONS[0]).items()
+                                   if key not in {"tables", "expected_columns", "rule", "sort"}})
+        group = QuestionSet(id="legacy", title="Legacy session", questions=(legacy,))
+        with patch("questions.QUESTION_SETS", (group,)):
+            page = AppTest.from_file(str(ROOT / "app.py")).run()
+        self.assertFalse(page.exception)
+        self.assertEqual(page.text_area[0].value, "")
+
+    def test_page_loads_without_executing_sql(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            page = AppTest.from_file(str(ROOT / "app.py")).run()
+        self.assertFalse(page.exception)
+        self.assertEqual([tab.label for tab in page.tabs], ["Basic SQL: select, join, group by", "Intermediate SQL: CTEs Window functions", "business questions", "Examples"])
+        self.assertEqual(len(page.text_area), 4)
+        self.assertEqual(len(page.selectbox(key="question_basic-sql").options), 20)
+        self.assertEqual(page.text_area(key="sql_basic-1a").value, "")
+        self.assertEqual(page.button[0].label, "Run query")
+        connect.assert_not_called()
+
+    def test_business_exercises_include_metrics_and_output_structure(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            page = AppTest.from_file(str(ROOT / "app.py")).run()
+            self.assertEqual(len(page.selectbox(key="question_business").options), 8)
+            for number in range(1, 9):
+                page.selectbox(key="question_business").set_value(f"business-{number}").run()
+                self.assertFalse(page.exception)
+                self.assertEqual(page.text_area(key=f"sql_business-{number}").value, "")
+                content = "\n".join(item.value for item in page.markdown)
+                for label in ("**Tables:**", "**Expected columns:**", "**Metrics to compute:**", "**Sort:**"):
+                    self.assertIn(label, content)
+                if number == 5:
+                    self.assertIn("at least 10 purchase orders", content)
+            connect.assert_not_called()
+
+    def test_intermediate_exercise_details_without_solutions(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            page = AppTest.from_file(str(ROOT / "app.py")).run()
+            picker = page.selectbox(key="question_intermediate-sql")
+            self.assertEqual(len(picker.options), 6)
+            for number in range(1, 7):
+                page.selectbox(key="question_intermediate-sql").set_value(f"intermediate-{number}").run()
+                self.assertEqual(page.text_area(key=f"sql_intermediate-{number}").value, "")
+                content = "\n".join(item.value for item in page.markdown)
+                self.assertIn("**Tables:**", content)
+                self.assertIn("**Expected columns:**", content)
+                if number == 2:
+                    self.assertIn("DENSE_RANK()", content)
+                if number == 5:
+                    self.assertIn("EndDate IS NULL", content)
+                if number == 6:
+                    self.assertIn("DaysToShip descending", content)
+                self.assertFalse(page.exception)
+            connect.assert_not_called()
+
+    def test_all_pdf_question_numbers_including_lettered_parts(self):
+        numbers = ["1a", "1b", *map(str, range(2, 10)), "10a", "10b", *map(str, range(11, 19))]
+        self.assertEqual([q.id for q in BASIC_SQL_QUESTIONS], [f"basic-{n}" for n in numbers])
+        self.assertTrue(all(not q.sql for q in BASIC_SQL_QUESTIONS))
+
+    def test_draft_survives_switching_without_executing(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            page = AppTest.from_file(str(ROOT / "app.py")).run()
+            page.text_area(key="sql_basic-1a").set_value("SELECT 17 AS draft;").run()
+            page.selectbox(key="question_basic-sql").set_value("basic-1b").run()
+            self.assertEqual(page.text_area(key="sql_basic-1b").value, "")
+            page.selectbox(key="question_basic-sql").set_value("basic-1a").run()
+            self.assertEqual(page.text_area(key="sql_basic-1a").value, "SELECT 17 AS draft;")
+            self.assertFalse(page.exception)
+            connect.assert_not_called()
+
+    def test_hints_and_table_change_notes_are_preserved(self):
+        page = AppTest.from_file(str(ROOT / "app.py")).run()
+        page.selectbox(key="question_basic-sql").set_value("basic-8").run()
+        self.assertTrue(any("Hire Date" in item.value for item in page.markdown))
+        self.assertTrue(all(not question.requires_write for question in BASIC_SQL_QUESTIONS))
+        self.assertFalse(page.exception)
+
+    def test_empty_query_does_not_connect(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            with self.assertRaisesRegex(ValueError, "Enter a SQL query"):
+                run_query("  \n")
+        connect.assert_not_called()
+
+    def test_join_column_names_are_displayable(self):
+        self.assertEqual(unique_names(["id", "id", "id_2", "id"]), ["id", "id_2", "id_2_2", "id_3"])
+
+
+@unittest.skipUnless(os.environ.get("RUN_DB_TESTS") == "1", "Set RUN_DB_TESTS=1 for live PostgreSQL tests")
+class DatabaseTests(unittest.TestCase):
+    def test_button_runs_edited_sql(self):
+        page = AppTest.from_file(str(ROOT / "app.py")).run()
+        self.assertEqual(len(page.dataframe), 0)
+        page.text_area[0].set_value("SELECT count(*) AS products FROM production.product;")
+        page.button[0].click().run()
+        self.assertFalse(page.exception)
+        self.assertEqual(len(page.error), 0)
+        self.assertEqual(page.dataframe[0].value.iloc[0]["products"], 504)
+        page.run()
+        self.assertEqual(page.dataframe[0].value.iloc[0]["products"], 504)
+
+    def test_error_replaces_previous_result_and_recovers(self):
+        page = AppTest.from_file(str(ROOT / "app.py")).run()
+        page.button(key="run_example-products").click().run()
+        self.assertEqual(len(page.dataframe[0].value), 10)
+        page.text_area(key="sql_example-products").set_value("SELECT * FROM nonexistent_table;")
+        page.button(key="run_example-products").click().run()
+        self.assertEqual(len(page.error), 1)
+        self.assertEqual(len(page.dataframe), 0)
+        page.text_area(key="sql_example-products").set_value("SELECT 42 AS answer;")
+        page.button(key="run_example-products").click().run()
+        self.assertEqual(page.dataframe[0].value.iloc[0]["answer"], 42)
+
+    def test_results_stay_with_their_question(self):
+        page = AppTest.from_file(str(ROOT / "app.py")).run()
+        page.text_area(key="sql_basic-1a").set_value("SELECT 42 AS answer;")
+        page.button(key="run_basic-1a").click().run()
+        page.selectbox(key="question_basic-sql").set_value("basic-1b").run()
+        self.assertEqual(len(page.dataframe), 0)
+        page.text_area(key="sql_basic-1b").set_value("SELECT 43 AS answer;")
+        page.button(key="run_basic-1b").click().run()
+        self.assertEqual(page.dataframe[0].value.iloc[0]["answer"], 43)
+        page.selectbox(key="question_basic-sql").set_value("basic-1a").run()
+        self.assertEqual(page.dataframe[0].value.iloc[0]["answer"], 42)
+        self.assertEqual(page.text_area(key="sql_basic-1a").value, "SELECT 42 AS answer;")
+
+    def test_cte_empty_result_and_duplicate_names(self):
+        result = run_query("WITH n AS (SELECT 7 AS id) SELECT id, id FROM n;")
+        self.assertEqual(list(result.data.columns), ["id", "id_2"])
+        self.assertEqual(result.data.iloc[0].tolist(), [7, 7])
+        empty = run_query("SELECT productid FROM production.product WHERE false;")
+        self.assertTrue(empty.data.empty)
+        self.assertEqual(list(empty.data.columns), ["productid"])
+
+    def test_preview_limit(self):
+        result = run_query(f"SELECT generate_series(1, {MAX_ROWS + 1}) AS n;")
+        self.assertEqual(len(result.data), MAX_ROWS)
+        self.assertTrue(result.truncated)
+
+    def test_read_only_and_one_statement(self):
+        with self.assertRaises(psycopg.errors.ReadOnlySqlTransaction):
+            run_query("DELETE FROM production.product WHERE false;")
+        with self.assertRaises(psycopg.errors.SyntaxError):
+            run_query("SELECT 1; SELECT 2;")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,8 @@
+erDiagram
+    direction LR
+    dbo_awbuildversion["dbo.awbuildversion"] {
+        smallint systeminformationid PK "required"
+        character_varying_25 Database_Version  "required"
+        timestamp_without_time_zone versiondate  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }

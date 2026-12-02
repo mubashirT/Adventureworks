@@ -1,0 +1,102 @@
+{
+  "exported_at": "2026-12-02T07:08:07.826851+00:00",
+  "tables": {
+    "dbo.awbuildversion": 1,
+    "humanresources.department": 16,
+    "humanresources.employee": 290,
+    "humanresources.employeedepartmenthistory": 296,
+    "humanresources.employeepayhistory": 316,
+    "humanresources.jobcandidate": 13,
+    "humanresources.shift": 3,
+    "person.address": 19614,
+    "person.addresstype": 6,
+    "person.businessentity": 20777,
+    "person.businessentityaddress": 19614,
+    "person.businessentitycontact": 909,
+    "person.contacttype": 20,
+    "person.countryregion": 238,
+    "person.emailaddress": 19972,
+    "person.password": 19972,
+    "person.person": 19972,
+    "person.personphone": 19972,
+    "person.phonenumbertype": 3,
+    "person.stateprovince": 181,
+    "production.billofmaterials": 2679,
+    "production.culture": 8,
+    "production.document": 12,
+    "production.illustration": 5,
+    "production.location": 14,
+    "production.product": 504,
+    "production.productcategory": 4,
+    "production.productcosthistory": 395,
+    "production.productdescription": 762,
+    "production.productdocument": 32,
+    "production.productinventory": 1069,
+    "production.productlistpricehistory": 395,
+    "production.productmodel": 128,
+    "production.productmodelillustration": 7,
+    "production.productmodelproductdescriptionculture": 762,
+    "production.productphoto": 101,
+    "production.productproductphoto": 504,
+    "production.productreview": 4,
+    "production.productsubcategory": 37,
+    "production.scrapreason": 16,
+    "production.transactionhistory": 113443,
+    "production.transactionhistoryarchive": 89253,
+    "production.unitmeasure": 38,
+    "production.workorder": 72591,
+    "production.workorderrouting": 67131,
+    "purchasing.productvendor": 460,
+    "purchasing.purchaseorderdetail": 8845,
+    "purchasing.purchaseorderheader": 4012,
+    "purchasing.shipmethod": 5,
+    "purchasing.vendor": 104,
+    "sales.countryregioncurrency": 109,
+    "sales.creditcard": 19118,
+    "sales.currency": 105,
+    "sales.currencyrate": 13532,
+    "sales.customer": 19820,
+    "sales.personcreditcard": 19118,
+    "sales.salesorderdetail": 121317,
+    "sales.salesorderheader": 31465,
+    "sales.salesorderheadersalesreason": 27647,
+    "sales.salesperson": 17,
+    "sales.salespersonquotahistory": 163,
+    "sales.salesreason": 10,
+    "sales.salestaxrate": 29,
+    "sales.salesterritory": 10,
+    "sales.salesterritoryhistory": 17,
+    "sales.shoppingcartitem": 3,
+    "sales.specialoffer": 16,
+    "sales.specialofferproduct": 538,
+    "sales.store": 701
+  },
+  "total_rows": 759240,
+  "foreign_keys_checked": 90,
+  "files": {
+    "production.sqlite3": {
+      "bytes": 43388928,
+      "sha256": "00da8b55551725c8b26938f5d4fc3c43d69334a8061010519abf26eb7d8efaff"
+    },
+    "humanresources.sqlite3": {
+      "bytes": 290816,
+      "sha256": "64211cac73d2d1059651c6317fbded986d1c50884ef5528bb507b53bf62ff80e"
+    },
+    "dbo.sqlite3": {
+      "bytes": 12288,
+      "sha256": "dbc0e2326d6eeef1f620acc2047d8208969203ca82fde93a7cbf1186e055bc74"
+    },
+    "purchasing.sqlite3": {
+      "bytes": 1970176,
+      "sha256": "797d222aae876a47282889e85d26e5aa1887f9a3b5f4c22f23b850e7c7c7ec9c"
+    },
+    "person.sqlite3": {
+      "bytes": 31653888,
+      "sha256": "c4875b716dda127970e221df7889820f7f1cb52b7fadf062431375e2f36b304e"
+    },
+    "sales.sqlite3": {
+      "bytes": 39669760,
+      "sha256": "3560cbfd1d1fdc81cd77f16932695039929ea65513a728d0c124e11b7a986dbb"
+    }
+  }
+}

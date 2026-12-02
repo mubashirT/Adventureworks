@@ -1,0 +1,699 @@
+erDiagram
+    direction LR
+    dbo_awbuildversion["dbo.awbuildversion"] {
+        smallint systeminformationid PK "required"
+        character_varying_25 Database_Version  "required"
+        timestamp_without_time_zone versiondate  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    humanresources_department["humanresources.department"] {
+        integer departmentid PK "required"
+        Name name  "required"
+        Name groupname  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    humanresources_employee["humanresources.employee"] {
+        integer businessentityid PK,FK "required"
+        character_varying_15 nationalidnumber  "required"
+        character_varying_256 loginid  "required"
+        integer organizationlevel  "nullable"
+        character_varying_50 jobtitle  "required"
+        date birthdate  "required"
+        character_1 maritalstatus  "required"
+        character_1 gender  "required"
+        date hiredate  "required"
+        Flag salariedflag  "required"
+        smallint vacationhours  "required"
+        smallint sickleavehours  "required"
+        Flag currentflag  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+        character_varying organizationnode  "nullable"
+    }
+    humanresources_employeedepartmenthistory["humanresources.employeedepartmenthistory"] {
+        integer businessentityid PK,FK "required"
+        smallint departmentid PK,FK "required"
+        smallint shiftid PK,FK "required"
+        date startdate PK "required"
+        date enddate  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    humanresources_employeepayhistory["humanresources.employeepayhistory"] {
+        integer businessentityid PK,FK "required"
+        timestamp_without_time_zone ratechangedate PK "required"
+        numeric rate  "required"
+        smallint payfrequency  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    humanresources_jobcandidate["humanresources.jobcandidate"] {
+        integer jobcandidateid PK "required"
+        integer businessentityid FK "nullable"
+        xml resume  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    humanresources_shift["humanresources.shift"] {
+        integer shiftid PK "required"
+        Name name  "required"
+        time_without_time_zone starttime  "required"
+        time_without_time_zone endtime  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_address["person.address"] {
+        integer addressid PK "required"
+        character_varying_60 addressline1  "required"
+        character_varying_60 addressline2  "nullable"
+        character_varying_30 city  "required"
+        integer stateprovinceid FK "required"
+        character_varying_15 postalcode  "required"
+        bytea spatiallocation  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_addresstype["person.addresstype"] {
+        integer addresstypeid PK "required"
+        Name name  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_businessentity["person.businessentity"] {
+        integer businessentityid PK "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_businessentityaddress["person.businessentityaddress"] {
+        integer businessentityid PK,FK "required"
+        integer addressid PK,FK "required"
+        integer addresstypeid PK,FK "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_businessentitycontact["person.businessentitycontact"] {
+        integer businessentityid PK,FK "required"
+        integer personid PK,FK "required"
+        integer contacttypeid PK,FK "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_contacttype["person.contacttype"] {
+        integer contacttypeid PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_countryregion["person.countryregion"] {
+        character_varying_3 countryregioncode PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_emailaddress["person.emailaddress"] {
+        integer businessentityid PK,FK "required"
+        integer emailaddressid PK "required"
+        character_varying_50 emailaddress  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_password["person.password"] {
+        integer businessentityid PK,FK "required"
+        character_varying_128 passwordhash  "required"
+        character_varying_10 passwordsalt  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_person["person.person"] {
+        integer businessentityid PK,FK "required"
+        character_2 persontype  "required"
+        NameStyle namestyle  "required"
+        character_varying_8 title  "nullable"
+        Name firstname  "required"
+        Name middlename  "nullable"
+        Name lastname  "required"
+        character_varying_10 suffix  "nullable"
+        integer emailpromotion  "required"
+        xml additionalcontactinfo  "nullable"
+        xml demographics  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_personphone["person.personphone"] {
+        integer businessentityid PK,FK "required"
+        Phone phonenumber PK "required"
+        integer phonenumbertypeid PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_phonenumbertype["person.phonenumbertype"] {
+        integer phonenumbertypeid PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_stateprovince["person.stateprovince"] {
+        integer stateprovinceid PK "required"
+        character_3 stateprovincecode  "required"
+        character_varying_3 countryregioncode FK "required"
+        Flag isonlystateprovinceflag  "required"
+        Name name  "required"
+        integer territoryid FK "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_billofmaterials["production.billofmaterials"] {
+        integer billofmaterialsid PK "required"
+        integer productassemblyid FK "nullable"
+        integer componentid FK "required"
+        timestamp_without_time_zone startdate  "required"
+        timestamp_without_time_zone enddate  "nullable"
+        character_3 unitmeasurecode FK "required"
+        smallint bomlevel  "required"
+        numeric_8_2 perassemblyqty  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_culture["production.culture"] {
+        character_6 cultureid PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_document["production.document"] {
+        integer documentlevel  "nullable"
+        character_varying_50 title  "required"
+        integer owner FK "required"
+        Flag folderflag  "required"
+        character_varying_400 filename  "required"
+        character_varying_8 fileextension  "nullable"
+        character_5 revision  "required"
+        integer changenumber  "required"
+        smallint status  "required"
+        text documentsummary  "nullable"
+        bytea document  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+        character_varying documentnode PK "required"
+    }
+    production_illustration["production.illustration"] {
+        integer illustrationid PK "required"
+        xml diagram  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_location["production.location"] {
+        integer locationid PK "required"
+        Name name  "required"
+        numeric costrate  "required"
+        numeric_8_2 availability  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_product["production.product"] {
+        integer productid PK "required"
+        Name name  "required"
+        character_varying_25 productnumber  "required"
+        Flag makeflag  "required"
+        Flag finishedgoodsflag  "required"
+        character_varying_15 color  "nullable"
+        smallint safetystocklevel  "required"
+        smallint reorderpoint  "required"
+        numeric standardcost  "required"
+        numeric listprice  "required"
+        character_varying_5 size  "nullable"
+        character_3 sizeunitmeasurecode FK "nullable"
+        character_3 weightunitmeasurecode FK "nullable"
+        numeric_8_2 weight  "nullable"
+        integer daystomanufacture  "required"
+        character_2 productline  "nullable"
+        character_2 class  "nullable"
+        character_2 style  "nullable"
+        integer productsubcategoryid FK "nullable"
+        integer productmodelid FK "nullable"
+        timestamp_without_time_zone sellstartdate  "required"
+        timestamp_without_time_zone sellenddate  "nullable"
+        timestamp_without_time_zone discontinueddate  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productcategory["production.productcategory"] {
+        integer productcategoryid PK "required"
+        Name name  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productcosthistory["production.productcosthistory"] {
+        integer productid PK,FK "required"
+        timestamp_without_time_zone startdate PK "required"
+        timestamp_without_time_zone enddate  "nullable"
+        numeric standardcost  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productdescription["production.productdescription"] {
+        integer productdescriptionid PK "required"
+        character_varying_400 description  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productdocument["production.productdocument"] {
+        integer productid PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+        character_varying documentnode PK,FK "required"
+    }
+    production_productinventory["production.productinventory"] {
+        integer productid PK,FK "required"
+        smallint locationid PK,FK "required"
+        character_varying_10 shelf  "required"
+        smallint bin  "required"
+        smallint quantity  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productlistpricehistory["production.productlistpricehistory"] {
+        integer productid PK,FK "required"
+        timestamp_without_time_zone startdate PK "required"
+        timestamp_without_time_zone enddate  "nullable"
+        numeric listprice  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productmodel["production.productmodel"] {
+        integer productmodelid PK "required"
+        Name name  "required"
+        xml catalogdescription  "nullable"
+        xml instructions  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productmodelillustration["production.productmodelillustration"] {
+        integer productmodelid PK,FK "required"
+        integer illustrationid PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productmodelproductdescriptionculture["production.productmodelproductdescriptionculture"] {
+        integer productmodelid PK,FK "required"
+        integer productdescriptionid PK,FK "required"
+        character_6 cultureid PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productphoto["production.productphoto"] {
+        integer productphotoid PK "required"
+        bytea thumbnailphoto  "nullable"
+        character_varying_50 thumbnailphotofilename  "nullable"
+        bytea largephoto  "nullable"
+        character_varying_50 largephotofilename  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productproductphoto["production.productproductphoto"] {
+        integer productid PK,FK "required"
+        integer productphotoid PK,FK "required"
+        Flag primary  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productreview["production.productreview"] {
+        integer productreviewid PK "required"
+        integer productid FK "required"
+        Name reviewername  "required"
+        timestamp_without_time_zone reviewdate  "required"
+        character_varying_50 emailaddress  "required"
+        integer rating  "required"
+        character_varying_3850 comments  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_productsubcategory["production.productsubcategory"] {
+        integer productsubcategoryid PK "required"
+        integer productcategoryid FK "required"
+        Name name  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_scrapreason["production.scrapreason"] {
+        integer scrapreasonid PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_transactionhistory["production.transactionhistory"] {
+        integer transactionid PK "required"
+        integer productid FK "required"
+        integer referenceorderid  "required"
+        integer referenceorderlineid  "required"
+        timestamp_without_time_zone transactiondate  "required"
+        character_1 transactiontype  "required"
+        integer quantity  "required"
+        numeric actualcost  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_transactionhistoryarchive["production.transactionhistoryarchive"] {
+        integer transactionid PK "required"
+        integer productid  "required"
+        integer referenceorderid  "required"
+        integer referenceorderlineid  "required"
+        timestamp_without_time_zone transactiondate  "required"
+        character_1 transactiontype  "required"
+        integer quantity  "required"
+        numeric actualcost  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_unitmeasure["production.unitmeasure"] {
+        character_3 unitmeasurecode PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_workorder["production.workorder"] {
+        integer workorderid PK "required"
+        integer productid FK "required"
+        integer orderqty  "required"
+        integer stockedqty  "nullable"
+        smallint scrappedqty  "required"
+        timestamp_without_time_zone startdate  "required"
+        timestamp_without_time_zone enddate  "nullable"
+        timestamp_without_time_zone duedate  "required"
+        smallint scrapreasonid FK "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    production_workorderrouting["production.workorderrouting"] {
+        integer workorderid PK,FK "required"
+        integer productid PK "required"
+        smallint operationsequence PK "required"
+        smallint locationid FK "required"
+        timestamp_without_time_zone scheduledstartdate  "required"
+        timestamp_without_time_zone scheduledenddate  "required"
+        timestamp_without_time_zone actualstartdate  "nullable"
+        timestamp_without_time_zone actualenddate  "nullable"
+        numeric_9_4 actualresourcehrs  "nullable"
+        numeric plannedcost  "required"
+        numeric actualcost  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    purchasing_productvendor["purchasing.productvendor"] {
+        integer productid PK,FK "required"
+        integer businessentityid PK,FK "required"
+        integer averageleadtime  "required"
+        numeric standardprice  "required"
+        numeric lastreceiptcost  "nullable"
+        timestamp_without_time_zone lastreceiptdate  "nullable"
+        integer minorderqty  "required"
+        integer maxorderqty  "required"
+        integer onorderqty  "nullable"
+        character_3 unitmeasurecode FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    purchasing_purchaseorderdetail["purchasing.purchaseorderdetail"] {
+        integer purchaseorderid PK,FK "required"
+        integer purchaseorderdetailid PK "required"
+        timestamp_without_time_zone duedate  "required"
+        smallint orderqty  "required"
+        integer productid FK "required"
+        numeric unitprice  "required"
+        numeric linetotal  "nullable"
+        numeric_8_2 receivedqty  "required"
+        numeric_8_2 rejectedqty  "required"
+        numeric stockedqty  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    purchasing_purchaseorderheader["purchasing.purchaseorderheader"] {
+        integer purchaseorderid PK "required"
+        smallint revisionnumber  "required"
+        smallint status  "required"
+        integer employeeid FK "required"
+        integer vendorid FK "required"
+        integer shipmethodid FK "required"
+        timestamp_without_time_zone orderdate  "required"
+        timestamp_without_time_zone shipdate  "nullable"
+        numeric subtotal  "required"
+        numeric taxamt  "required"
+        numeric freight  "required"
+        numeric totaldue  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    purchasing_shipmethod["purchasing.shipmethod"] {
+        integer shipmethodid PK "required"
+        Name name  "required"
+        numeric shipbase  "required"
+        numeric shiprate  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    purchasing_vendor["purchasing.vendor"] {
+        integer businessentityid PK,FK "required"
+        AccountNumber accountnumber  "required"
+        Name name  "required"
+        smallint creditrating  "required"
+        Flag preferredvendorstatus  "required"
+        Flag activeflag  "required"
+        character_varying_1024 purchasingwebserviceurl  "nullable"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_countryregioncurrency["sales.countryregioncurrency"] {
+        character_varying_3 countryregioncode PK,FK "required"
+        character_3 currencycode PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_creditcard["sales.creditcard"] {
+        integer creditcardid PK "required"
+        character_varying_50 cardtype  "required"
+        character_varying_25 cardnumber  "required"
+        smallint expmonth  "required"
+        smallint expyear  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_currency["sales.currency"] {
+        character_3 currencycode PK "required"
+        Name name  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_currencyrate["sales.currencyrate"] {
+        integer currencyrateid PK "required"
+        timestamp_without_time_zone currencyratedate  "required"
+        character_3 fromcurrencycode FK "required"
+        character_3 tocurrencycode FK "required"
+        numeric averagerate  "required"
+        numeric endofdayrate  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_customer["sales.customer"] {
+        integer customerid PK "required"
+        integer personid FK "nullable"
+        integer storeid FK "nullable"
+        integer territoryid FK "nullable"
+        character_varying accountnumber  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_personcreditcard["sales.personcreditcard"] {
+        integer businessentityid PK,FK "required"
+        integer creditcardid PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesorderdetail["sales.salesorderdetail"] {
+        integer salesorderid PK,FK "required"
+        integer salesorderdetailid PK "required"
+        character_varying_25 carriertrackingnumber  "nullable"
+        smallint orderqty  "required"
+        integer productid FK "required"
+        integer specialofferid FK "required"
+        numeric unitprice  "required"
+        numeric unitpricediscount  "required"
+        numeric linetotal  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesorderheader["sales.salesorderheader"] {
+        integer salesorderid PK "required"
+        smallint revisionnumber  "required"
+        timestamp_without_time_zone orderdate  "required"
+        timestamp_without_time_zone duedate  "required"
+        timestamp_without_time_zone shipdate  "nullable"
+        smallint status  "required"
+        Flag onlineorderflag  "required"
+        character_varying_23 salesordernumber  "nullable"
+        OrderNumber purchaseordernumber  "nullable"
+        AccountNumber accountnumber  "nullable"
+        integer customerid FK "required"
+        integer salespersonid FK "nullable"
+        integer territoryid FK "nullable"
+        integer billtoaddressid FK "required"
+        integer shiptoaddressid FK "required"
+        integer shipmethodid FK "required"
+        integer creditcardid FK "nullable"
+        character_varying_15 creditcardapprovalcode  "nullable"
+        integer currencyrateid FK "nullable"
+        numeric subtotal  "required"
+        numeric taxamt  "required"
+        numeric freight  "required"
+        numeric totaldue  "nullable"
+        character_varying_128 comment  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesorderheadersalesreason["sales.salesorderheadersalesreason"] {
+        integer salesorderid PK,FK "required"
+        integer salesreasonid PK,FK "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesperson["sales.salesperson"] {
+        integer businessentityid PK,FK "required"
+        integer territoryid FK "nullable"
+        numeric salesquota  "nullable"
+        numeric bonus  "required"
+        numeric commissionpct  "required"
+        numeric salesytd  "required"
+        numeric saleslastyear  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salespersonquotahistory["sales.salespersonquotahistory"] {
+        integer businessentityid PK,FK "required"
+        timestamp_without_time_zone quotadate PK "required"
+        numeric salesquota  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesreason["sales.salesreason"] {
+        integer salesreasonid PK "required"
+        Name name  "required"
+        Name reasontype  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salestaxrate["sales.salestaxrate"] {
+        integer salestaxrateid PK "required"
+        integer stateprovinceid FK "required"
+        smallint taxtype  "required"
+        numeric taxrate  "required"
+        Name name  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesterritory["sales.salesterritory"] {
+        integer territoryid PK "required"
+        Name name  "required"
+        character_varying_3 countryregioncode FK "required"
+        character_varying_50 group  "required"
+        numeric salesytd  "required"
+        numeric saleslastyear  "required"
+        numeric costytd  "required"
+        numeric costlastyear  "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_salesterritoryhistory["sales.salesterritoryhistory"] {
+        integer businessentityid PK,FK "required"
+        integer territoryid PK,FK "required"
+        timestamp_without_time_zone startdate PK "required"
+        timestamp_without_time_zone enddate  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_shoppingcartitem["sales.shoppingcartitem"] {
+        integer shoppingcartitemid PK "required"
+        character_varying_50 shoppingcartid  "required"
+        integer quantity  "required"
+        integer productid FK "required"
+        timestamp_without_time_zone datecreated  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_specialoffer["sales.specialoffer"] {
+        integer specialofferid PK "required"
+        character_varying_255 description  "required"
+        numeric discountpct  "required"
+        character_varying_50 type  "required"
+        character_varying_50 category  "required"
+        timestamp_without_time_zone startdate  "required"
+        timestamp_without_time_zone enddate  "required"
+        integer minqty  "required"
+        integer maxqty  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_specialofferproduct["sales.specialofferproduct"] {
+        integer specialofferid PK,FK "required"
+        integer productid PK,FK "required"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    sales_store["sales.store"] {
+        integer businessentityid PK,FK "required"
+        Name name  "required"
+        integer salespersonid FK "nullable"
+        xml demographics  "nullable"
+        uuid rowguid  "required"
+        timestamp_without_time_zone modifieddate  "required"
+    }
+    person_person ||--o| humanresources_employee : "businessentityid"
+    humanresources_department ||--o{ humanresources_employeedepartmenthistory : "departmentid"
+    humanresources_employee ||--o{ humanresources_employeedepartmenthistory : "businessentityid"
+    humanresources_shift ||--o{ humanresources_employeedepartmenthistory : "shiftid"
+    humanresources_employee ||--o{ humanresources_employeepayhistory : "businessentityid"
+    humanresources_employee |o..o{ humanresources_jobcandidate : "businessentityid"
+    person_stateprovince ||..o{ person_address : "stateprovinceid"
+    person_addresstype ||--o{ person_businessentityaddress : "addresstypeid"
+    person_address ||--o{ person_businessentityaddress : "addressid"
+    person_businessentity ||--o{ person_businessentityaddress : "businessentityid"
+    person_businessentity ||--o{ person_businessentitycontact : "businessentityid"
+    person_contacttype ||--o{ person_businessentitycontact : "contacttypeid"
+    person_person ||--o{ person_businessentitycontact : "personid"
+    person_person ||--o{ person_emailaddress : "businessentityid"
+    person_person ||--o| person_password : "businessentityid"
+    person_businessentity ||--o| person_person : "businessentityid"
+    person_person ||--o{ person_personphone : "businessentityid"
+    person_phonenumbertype ||--o{ person_personphone : "phonenumbertypeid"
+    person_countryregion ||..o{ person_stateprovince : "countryregioncode"
+    sales_salesterritory ||..o{ person_stateprovince : "territoryid"
+    production_product ||..o{ production_billofmaterials : "componentid"
+    production_product |o..o{ production_billofmaterials : "productassemblyid"
+    production_unitmeasure ||..o{ production_billofmaterials : "unitmeasurecode"
+    humanresources_employee ||..o{ production_document : "owner"
+    production_productmodel |o..o{ production_product : "productmodelid"
+    production_productsubcategory |o..o{ production_product : "productsubcategoryid"
+    production_unitmeasure |o..o{ production_product : "sizeunitmeasurecode"
+    production_unitmeasure |o..o{ production_product : "weightunitmeasurecode"
+    production_product ||--o{ production_productcosthistory : "productid"
+    production_document ||--o{ production_productdocument : "documentnode"
+    production_product ||--o{ production_productdocument : "productid"
+    production_location ||--o{ production_productinventory : "locationid"
+    production_product ||--o{ production_productinventory : "productid"
+    production_product ||--o{ production_productlistpricehistory : "productid"
+    production_illustration ||--o{ production_productmodelillustration : "illustrationid"
+    production_productmodel ||--o{ production_productmodelillustration : "productmodelid"
+    production_culture ||--o{ production_productmodelproductdescriptionculture : "cultureid"
+    production_productdescription ||--o{ production_productmodelproductdescriptionculture : "productdescriptionid"
+    production_productmodel ||--o{ production_productmodelproductdescriptionculture : "productmodelid"
+    production_productphoto ||--o{ production_productproductphoto : "productphotoid"
+    production_product ||--o{ production_productproductphoto : "productid"
+    production_product ||..o{ production_productreview : "productid"
+    production_productcategory ||..o{ production_productsubcategory : "productcategoryid"
+    production_product ||..o{ production_transactionhistory : "productid"
+    production_product ||..o{ production_workorder : "productid"
+    production_scrapreason |o..o{ production_workorder : "scrapreasonid"
+    production_location ||..o{ production_workorderrouting : "locationid"
+    production_workorder ||--o{ production_workorderrouting : "workorderid"
+    production_product ||--o{ purchasing_productvendor : "productid"
+    production_unitmeasure ||..o{ purchasing_productvendor : "unitmeasurecode"
+    purchasing_vendor ||--o{ purchasing_productvendor : "businessentityid"
+    production_product ||..o{ purchasing_purchaseorderdetail : "productid"
+    purchasing_purchaseorderheader ||--o{ purchasing_purchaseorderdetail : "purchaseorderid"
+    humanresources_employee ||..o{ purchasing_purchaseorderheader : "employeeid"
+    purchasing_shipmethod ||..o{ purchasing_purchaseorderheader : "shipmethodid"
+    purchasing_vendor ||..o{ purchasing_purchaseorderheader : "vendorid"
+    person_businessentity ||--o| purchasing_vendor : "businessentityid"
+    person_countryregion ||--o{ sales_countryregioncurrency : "countryregioncode"
+    sales_currency ||--o{ sales_countryregioncurrency : "currencycode"
+    sales_currency ||..o{ sales_currencyrate : "fromcurrencycode"
+    sales_currency ||..o{ sales_currencyrate : "tocurrencycode"
+    person_person |o..o{ sales_customer : "personid"
+    sales_salesterritory |o..o{ sales_customer : "territoryid"
+    sales_store |o..o{ sales_customer : "storeid"
+    sales_creditcard ||--o{ sales_personcreditcard : "creditcardid"
+    person_person ||--o{ sales_personcreditcard : "businessentityid"
+    sales_salesorderheader ||--o{ sales_salesorderdetail : "salesorderid"
+    sales_specialofferproduct ||..o{ sales_salesorderdetail : "specialofferid, productid"
+    person_address ||..o{ sales_salesorderheader : "billtoaddressid"
+    person_address ||..o{ sales_salesorderheader : "shiptoaddressid"
+    sales_creditcard |o..o{ sales_salesorderheader : "creditcardid"
+    sales_currencyrate |o..o{ sales_salesorderheader : "currencyrateid"
+    sales_customer ||..o{ sales_salesorderheader : "customerid"
+    sales_salesperson |o..o{ sales_salesorderheader : "salespersonid"
+    sales_salesterritory |o..o{ sales_salesorderheader : "territoryid"
+    purchasing_shipmethod ||..o{ sales_salesorderheader : "shipmethodid"
+    sales_salesorderheader ||--o{ sales_salesorderheadersalesreason : "salesorderid"
+    sales_salesreason ||--o{ sales_salesorderheadersalesreason : "salesreasonid"
+    humanresources_employee ||--o| sales_salesperson : "businessentityid"
+    sales_salesterritory |o..o{ sales_salesperson : "territoryid"
+    sales_salesperson ||--o{ sales_salespersonquotahistory : "businessentityid"
+    person_stateprovince ||..o{ sales_salestaxrate : "stateprovinceid"
+    person_countryregion ||..o{ sales_salesterritory : "countryregioncode"
+    sales_salesperson ||--o{ sales_salesterritoryhistory : "businessentityid"
+    sales_salesterritory ||--o{ sales_salesterritoryhistory : "territoryid"
+    production_product ||..o{ sales_shoppingcartitem : "productid"
+    production_product ||--o{ sales_specialofferproduct : "productid"
+    sales_specialoffer ||--o{ sales_specialofferproduct : "specialofferid"
+    person_businessentity ||--o| sales_store : "businessentityid"
+    sales_salesperson |o..o{ sales_store : "salespersonid"

@@ -1,0 +1,5703 @@
+{
+  "database": "adventureworks",
+  "tables": [
+    {
+      "id": "dbo.awbuildversion",
+      "schema": "dbo",
+      "name": "awbuildversion",
+      "columns": [
+        {
+          "name": "systeminformationid",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "Database Version",
+          "type": "character varying(25)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "versiondate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "systeminformationid"
+        ]
+      ]
+    },
+    {
+      "id": "humanresources.department",
+      "schema": "humanresources",
+      "name": "department",
+      "columns": [
+        {
+          "name": "departmentid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('humanresources.department_departmentid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "groupname",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "departmentid"
+        ]
+      ]
+    },
+    {
+      "id": "humanresources.employee",
+      "schema": "humanresources",
+      "name": "employee",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "nationalidnumber",
+          "type": "character varying(15)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "loginid",
+          "type": "character varying(256)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "organizationlevel",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "jobtitle",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "birthdate",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "maritalstatus",
+          "type": "character(1)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "gender",
+          "type": "character(1)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "hiredate",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "salariedflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "vacationhours",
+          "type": "smallint",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "sickleavehours",
+          "type": "smallint",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "currentflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "organizationnode",
+          "type": "character varying",
+          "nullable": true,
+          "default": "'/'::character varying",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "humanresources.employeedepartmenthistory",
+      "schema": "humanresources",
+      "name": "employeedepartmenthistory",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "departmentid",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "shiftid",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "startdate",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "date",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "startdate",
+          "departmentid",
+          "shiftid"
+        ]
+      ]
+    },
+    {
+      "id": "humanresources.employeepayhistory",
+      "schema": "humanresources",
+      "name": "employeepayhistory",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "ratechangedate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "rate",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "payfrequency",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "ratechangedate"
+        ]
+      ]
+    },
+    {
+      "id": "humanresources.jobcandidate",
+      "schema": "humanresources",
+      "name": "jobcandidate",
+      "columns": [
+        {
+          "name": "jobcandidateid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('humanresources.jobcandidate_jobcandidateid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "resume",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "jobcandidateid"
+        ]
+      ]
+    },
+    {
+      "id": "humanresources.shift",
+      "schema": "humanresources",
+      "name": "shift",
+      "columns": [
+        {
+          "name": "shiftid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('humanresources.shift_shiftid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "starttime",
+          "type": "time without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "endtime",
+          "type": "time without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "shiftid"
+        ]
+      ]
+    },
+    {
+      "id": "person.address",
+      "schema": "person",
+      "name": "address",
+      "columns": [
+        {
+          "name": "addressid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.address_addressid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "addressline1",
+          "type": "character varying(60)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "addressline2",
+          "type": "character varying(60)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "city",
+          "type": "character varying(30)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "stateprovinceid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "postalcode",
+          "type": "character varying(15)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "spatiallocation",
+          "type": "bytea",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "addressid"
+        ]
+      ]
+    },
+    {
+      "id": "person.addresstype",
+      "schema": "person",
+      "name": "addresstype",
+      "columns": [
+        {
+          "name": "addresstypeid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.addresstype_addresstypeid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "addresstypeid"
+        ]
+      ]
+    },
+    {
+      "id": "person.businessentity",
+      "schema": "person",
+      "name": "businessentity",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.businessentity_businessentityid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "person.businessentityaddress",
+      "schema": "person",
+      "name": "businessentityaddress",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "addressid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "addresstypeid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "addressid",
+          "addresstypeid"
+        ]
+      ]
+    },
+    {
+      "id": "person.businessentitycontact",
+      "schema": "person",
+      "name": "businessentitycontact",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "personid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "contacttypeid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "personid",
+          "contacttypeid"
+        ]
+      ]
+    },
+    {
+      "id": "person.contacttype",
+      "schema": "person",
+      "name": "contacttype",
+      "columns": [
+        {
+          "name": "contacttypeid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.contacttype_contacttypeid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "contacttypeid"
+        ]
+      ]
+    },
+    {
+      "id": "person.countryregion",
+      "schema": "person",
+      "name": "countryregion",
+      "columns": [
+        {
+          "name": "countryregioncode",
+          "type": "character varying(3)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "countryregioncode"
+        ]
+      ]
+    },
+    {
+      "id": "person.emailaddress",
+      "schema": "person",
+      "name": "emailaddress",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "emailaddressid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.emailaddress_emailaddressid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "emailaddress",
+          "type": "character varying(50)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "emailaddressid"
+        ]
+      ]
+    },
+    {
+      "id": "person.password",
+      "schema": "person",
+      "name": "password",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "passwordhash",
+          "type": "character varying(128)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "passwordsalt",
+          "type": "character varying(10)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "person.person",
+      "schema": "person",
+      "name": "person",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "persontype",
+          "type": "character(2)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "namestyle",
+          "type": "\"NameStyle\"",
+          "nullable": false,
+          "default": "false",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "title",
+          "type": "character varying(8)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "firstname",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "middlename",
+          "type": "\"Name\"",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "lastname",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "suffix",
+          "type": "character varying(10)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "emailpromotion",
+          "type": "integer",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "additionalcontactinfo",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "demographics",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "person.personphone",
+      "schema": "person",
+      "name": "personphone",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "phonenumber",
+          "type": "\"Phone\"",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "phonenumbertypeid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "phonenumber",
+          "phonenumbertypeid"
+        ]
+      ]
+    },
+    {
+      "id": "person.phonenumbertype",
+      "schema": "person",
+      "name": "phonenumbertype",
+      "columns": [
+        {
+          "name": "phonenumbertypeid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.phonenumbertype_phonenumbertypeid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "phonenumbertypeid"
+        ]
+      ]
+    },
+    {
+      "id": "person.stateprovince",
+      "schema": "person",
+      "name": "stateprovince",
+      "columns": [
+        {
+          "name": "stateprovinceid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('person.stateprovince_stateprovinceid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "stateprovincecode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "countryregioncode",
+          "type": "character varying(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "isonlystateprovinceflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "territoryid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "stateprovinceid"
+        ]
+      ]
+    },
+    {
+      "id": "production.billofmaterials",
+      "schema": "production",
+      "name": "billofmaterials",
+      "columns": [
+        {
+          "name": "billofmaterialsid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.billofmaterials_billofmaterialsid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "productassemblyid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "componentid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "startdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "unitmeasurecode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "bomlevel",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "perassemblyqty",
+          "type": "numeric(8,2)",
+          "nullable": false,
+          "default": "1.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "billofmaterialsid"
+        ]
+      ]
+    },
+    {
+      "id": "production.culture",
+      "schema": "production",
+      "name": "culture",
+      "columns": [
+        {
+          "name": "cultureid",
+          "type": "character(6)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "cultureid"
+        ]
+      ]
+    },
+    {
+      "id": "production.document",
+      "schema": "production",
+      "name": "document",
+      "columns": [
+        {
+          "name": "documentlevel",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "title",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "owner",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "folderflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "false",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "filename",
+          "type": "character varying(400)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "fileextension",
+          "type": "character varying(8)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "revision",
+          "type": "character(5)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "changenumber",
+          "type": "integer",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "status",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "documentsummary",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "document",
+          "type": "bytea",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "documentnode",
+          "type": "character varying",
+          "nullable": false,
+          "default": "'/'::character varying",
+          "primary": true,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "rowguid"
+        ],
+        [
+          "documentnode"
+        ]
+      ]
+    },
+    {
+      "id": "production.illustration",
+      "schema": "production",
+      "name": "illustration",
+      "columns": [
+        {
+          "name": "illustrationid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.illustration_illustrationid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "diagram",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "illustrationid"
+        ]
+      ]
+    },
+    {
+      "id": "production.location",
+      "schema": "production",
+      "name": "location",
+      "columns": [
+        {
+          "name": "locationid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.location_locationid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "costrate",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "availability",
+          "type": "numeric(8,2)",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "locationid"
+        ]
+      ]
+    },
+    {
+      "id": "production.product",
+      "schema": "production",
+      "name": "product",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.product_productid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "productnumber",
+          "type": "character varying(25)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "makeflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "finishedgoodsflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "color",
+          "type": "character varying(15)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "safetystocklevel",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "reorderpoint",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "standardcost",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "listprice",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "size",
+          "type": "character varying(5)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "sizeunitmeasurecode",
+          "type": "character(3)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "weightunitmeasurecode",
+          "type": "character(3)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "weight",
+          "type": "numeric(8,2)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "daystomanufacture",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "productline",
+          "type": "character(2)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "class",
+          "type": "character(2)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "style",
+          "type": "character(2)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "productsubcategoryid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "productmodelid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "sellstartdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "sellenddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "discontinueddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productcategory",
+      "schema": "production",
+      "name": "productcategory",
+      "columns": [
+        {
+          "name": "productcategoryid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.productcategory_productcategoryid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productcategoryid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productcosthistory",
+      "schema": "production",
+      "name": "productcosthistory",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "startdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "standardcost",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid",
+          "startdate"
+        ]
+      ]
+    },
+    {
+      "id": "production.productdescription",
+      "schema": "production",
+      "name": "productdescription",
+      "columns": [
+        {
+          "name": "productdescriptionid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.productdescription_productdescriptionid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "description",
+          "type": "character varying(400)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productdescriptionid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productdocument",
+      "schema": "production",
+      "name": "productdocument",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "documentnode",
+          "type": "character varying",
+          "nullable": false,
+          "default": "'/'::character varying",
+          "primary": true,
+          "foreign": true
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid",
+          "documentnode"
+        ]
+      ]
+    },
+    {
+      "id": "production.productinventory",
+      "schema": "production",
+      "name": "productinventory",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "locationid",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "shelf",
+          "type": "character varying(10)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "bin",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "quantity",
+          "type": "smallint",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid",
+          "locationid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productlistpricehistory",
+      "schema": "production",
+      "name": "productlistpricehistory",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "startdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "listprice",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid",
+          "startdate"
+        ]
+      ]
+    },
+    {
+      "id": "production.productmodel",
+      "schema": "production",
+      "name": "productmodel",
+      "columns": [
+        {
+          "name": "productmodelid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.productmodel_productmodelid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "catalogdescription",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "instructions",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productmodelid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productmodelillustration",
+      "schema": "production",
+      "name": "productmodelillustration",
+      "columns": [
+        {
+          "name": "productmodelid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "illustrationid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productmodelid",
+          "illustrationid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productmodelproductdescriptionculture",
+      "schema": "production",
+      "name": "productmodelproductdescriptionculture",
+      "columns": [
+        {
+          "name": "productmodelid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "productdescriptionid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "cultureid",
+          "type": "character(6)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productmodelid",
+          "productdescriptionid",
+          "cultureid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productphoto",
+      "schema": "production",
+      "name": "productphoto",
+      "columns": [
+        {
+          "name": "productphotoid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.productphoto_productphotoid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "thumbnailphoto",
+          "type": "bytea",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "thumbnailphotofilename",
+          "type": "character varying(50)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "largephoto",
+          "type": "bytea",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "largephotofilename",
+          "type": "character varying(50)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productphotoid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productproductphoto",
+      "schema": "production",
+      "name": "productproductphoto",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "productphotoid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "primary",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "false",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid",
+          "productphotoid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productreview",
+      "schema": "production",
+      "name": "productreview",
+      "columns": [
+        {
+          "name": "productreviewid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.productreview_productreviewid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "reviewername",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "reviewdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "emailaddress",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rating",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "comments",
+          "type": "character varying(3850)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productreviewid"
+        ]
+      ]
+    },
+    {
+      "id": "production.productsubcategory",
+      "schema": "production",
+      "name": "productsubcategory",
+      "columns": [
+        {
+          "name": "productsubcategoryid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.productsubcategory_productsubcategoryid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "productcategoryid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productsubcategoryid"
+        ]
+      ]
+    },
+    {
+      "id": "production.scrapreason",
+      "schema": "production",
+      "name": "scrapreason",
+      "columns": [
+        {
+          "name": "scrapreasonid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.scrapreason_scrapreasonid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "scrapreasonid"
+        ]
+      ]
+    },
+    {
+      "id": "production.transactionhistory",
+      "schema": "production",
+      "name": "transactionhistory",
+      "columns": [
+        {
+          "name": "transactionid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.transactionhistory_transactionid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "referenceorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "referenceorderlineid",
+          "type": "integer",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "transactiondate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "transactiontype",
+          "type": "character(1)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "actualcost",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "transactionid"
+        ]
+      ]
+    },
+    {
+      "id": "production.transactionhistoryarchive",
+      "schema": "production",
+      "name": "transactionhistoryarchive",
+      "columns": [
+        {
+          "name": "transactionid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "referenceorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "referenceorderlineid",
+          "type": "integer",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "transactiondate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "transactiontype",
+          "type": "character(1)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "actualcost",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "transactionid"
+        ]
+      ]
+    },
+    {
+      "id": "production.unitmeasure",
+      "schema": "production",
+      "name": "unitmeasure",
+      "columns": [
+        {
+          "name": "unitmeasurecode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "unitmeasurecode"
+        ]
+      ]
+    },
+    {
+      "id": "production.workorder",
+      "schema": "production",
+      "name": "workorder",
+      "columns": [
+        {
+          "name": "workorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('production.workorder_workorderid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "orderqty",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "stockedqty",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "scrappedqty",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "startdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "duedate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "scrapreasonid",
+          "type": "smallint",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "workorderid"
+        ]
+      ]
+    },
+    {
+      "id": "production.workorderrouting",
+      "schema": "production",
+      "name": "workorderrouting",
+      "columns": [
+        {
+          "name": "workorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "operationsequence",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "locationid",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "scheduledstartdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "scheduledenddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "actualstartdate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "actualenddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "actualresourcehrs",
+          "type": "numeric(9,4)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "plannedcost",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "actualcost",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "workorderid",
+          "productid",
+          "operationsequence"
+        ]
+      ]
+    },
+    {
+      "id": "purchasing.productvendor",
+      "schema": "purchasing",
+      "name": "productvendor",
+      "columns": [
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "averageleadtime",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "standardprice",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "lastreceiptcost",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "lastreceiptdate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "minorderqty",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "maxorderqty",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "onorderqty",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "unitmeasurecode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "productid",
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "purchasing.purchaseorderdetail",
+      "schema": "purchasing",
+      "name": "purchaseorderdetail",
+      "columns": [
+        {
+          "name": "purchaseorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "purchaseorderdetailid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('purchasing.purchaseorderdetail_purchaseorderdetailid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "duedate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "orderqty",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "unitprice",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "linetotal",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "receivedqty",
+          "type": "numeric(8,2)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rejectedqty",
+          "type": "numeric(8,2)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "stockedqty",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "purchaseorderid",
+          "purchaseorderdetailid"
+        ]
+      ]
+    },
+    {
+      "id": "purchasing.purchaseorderheader",
+      "schema": "purchasing",
+      "name": "purchaseorderheader",
+      "columns": [
+        {
+          "name": "purchaseorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('purchasing.purchaseorderheader_purchaseorderid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "revisionnumber",
+          "type": "smallint",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "status",
+          "type": "smallint",
+          "nullable": false,
+          "default": "1",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "employeeid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "vendorid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "shipmethodid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "orderdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "shipdate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "subtotal",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "taxamt",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "freight",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "totaldue",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "purchaseorderid"
+        ]
+      ]
+    },
+    {
+      "id": "purchasing.shipmethod",
+      "schema": "purchasing",
+      "name": "shipmethod",
+      "columns": [
+        {
+          "name": "shipmethodid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('purchasing.shipmethod_shipmethodid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "shipbase",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "shiprate",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "shipmethodid"
+        ]
+      ]
+    },
+    {
+      "id": "purchasing.vendor",
+      "schema": "purchasing",
+      "name": "vendor",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "accountnumber",
+          "type": "\"AccountNumber\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "creditrating",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "preferredvendorstatus",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "activeflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "purchasingwebserviceurl",
+          "type": "character varying(1024)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.countryregioncurrency",
+      "schema": "sales",
+      "name": "countryregioncurrency",
+      "columns": [
+        {
+          "name": "countryregioncode",
+          "type": "character varying(3)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "currencycode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "countryregioncode",
+          "currencycode"
+        ]
+      ]
+    },
+    {
+      "id": "sales.creditcard",
+      "schema": "sales",
+      "name": "creditcard",
+      "columns": [
+        {
+          "name": "creditcardid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.creditcard_creditcardid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "cardtype",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "cardnumber",
+          "type": "character varying(25)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "expmonth",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "expyear",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "creditcardid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.currency",
+      "schema": "sales",
+      "name": "currency",
+      "columns": [
+        {
+          "name": "currencycode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "currencycode"
+        ]
+      ]
+    },
+    {
+      "id": "sales.currencyrate",
+      "schema": "sales",
+      "name": "currencyrate",
+      "columns": [
+        {
+          "name": "currencyrateid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.currencyrate_currencyrateid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "currencyratedate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "fromcurrencycode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "tocurrencycode",
+          "type": "character(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "averagerate",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "endofdayrate",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "currencyrateid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.customer",
+      "schema": "sales",
+      "name": "customer",
+      "columns": [
+        {
+          "name": "customerid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.customer_customerid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "personid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "storeid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "territoryid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "accountnumber",
+          "type": "character varying",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "customerid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.personcreditcard",
+      "schema": "sales",
+      "name": "personcreditcard",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "creditcardid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "creditcardid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesorderdetail",
+      "schema": "sales",
+      "name": "salesorderdetail",
+      "columns": [
+        {
+          "name": "salesorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "salesorderdetailid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.salesorderdetail_salesorderdetailid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "carriertrackingnumber",
+          "type": "character varying(25)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "orderqty",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "specialofferid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "unitprice",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "unitpricediscount",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "linetotal",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "salesorderid",
+          "salesorderdetailid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesorderheader",
+      "schema": "sales",
+      "name": "salesorderheader",
+      "columns": [
+        {
+          "name": "salesorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.salesorderheader_salesorderid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "revisionnumber",
+          "type": "smallint",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "orderdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "duedate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "shipdate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "status",
+          "type": "smallint",
+          "nullable": false,
+          "default": "1",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "onlineorderflag",
+          "type": "\"Flag\"",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "salesordernumber",
+          "type": "character varying(23)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "purchaseordernumber",
+          "type": "\"OrderNumber\"",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "accountnumber",
+          "type": "\"AccountNumber\"",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "customerid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "salespersonid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "territoryid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "billtoaddressid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "shiptoaddressid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "shipmethodid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "creditcardid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "creditcardapprovalcode",
+          "type": "character varying(15)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "currencyrateid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "subtotal",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "taxamt",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "freight",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "totaldue",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "comment",
+          "type": "character varying(128)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "salesorderid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesorderheadersalesreason",
+      "schema": "sales",
+      "name": "salesorderheadersalesreason",
+      "columns": [
+        {
+          "name": "salesorderid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "salesreasonid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "salesorderid",
+          "salesreasonid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesperson",
+      "schema": "sales",
+      "name": "salesperson",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "territoryid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "salesquota",
+          "type": "numeric",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "bonus",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "commissionpct",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "salesytd",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "saleslastyear",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salespersonquotahistory",
+      "schema": "sales",
+      "name": "salespersonquotahistory",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "quotadate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "salesquota",
+          "type": "numeric",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "quotadate"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesreason",
+      "schema": "sales",
+      "name": "salesreason",
+      "columns": [
+        {
+          "name": "salesreasonid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.salesreason_salesreasonid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "reasontype",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "salesreasonid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salestaxrate",
+      "schema": "sales",
+      "name": "salestaxrate",
+      "columns": [
+        {
+          "name": "salestaxrateid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.salestaxrate_salestaxrateid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "stateprovinceid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "taxtype",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "taxrate",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "salestaxrateid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesterritory",
+      "schema": "sales",
+      "name": "salesterritory",
+      "columns": [
+        {
+          "name": "territoryid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.salesterritory_territoryid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "countryregioncode",
+          "type": "character varying(3)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "group",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "salesytd",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "saleslastyear",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "costytd",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "costlastyear",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "territoryid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.salesterritoryhistory",
+      "schema": "sales",
+      "name": "salesterritoryhistory",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "territoryid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "startdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "timestamp without time zone",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid",
+          "startdate",
+          "territoryid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.shoppingcartitem",
+      "schema": "sales",
+      "name": "shoppingcartitem",
+      "columns": [
+        {
+          "name": "shoppingcartitemid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.shoppingcartitem_shoppingcartitemid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "shoppingcartid",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "nullable": false,
+          "default": "1",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "datecreated",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "shoppingcartitemid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.specialoffer",
+      "schema": "sales",
+      "name": "specialoffer",
+      "columns": [
+        {
+          "name": "specialofferid",
+          "type": "integer",
+          "nullable": false,
+          "default": "nextval('sales.specialoffer_specialofferid_seq'::regclass)",
+          "primary": true,
+          "foreign": false
+        },
+        {
+          "name": "description",
+          "type": "character varying(255)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "discountpct",
+          "type": "numeric",
+          "nullable": false,
+          "default": "0.00",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "type",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "category",
+          "type": "character varying(50)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "startdate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "enddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "minqty",
+          "type": "integer",
+          "nullable": false,
+          "default": "0",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "maxqty",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "specialofferid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.specialofferproduct",
+      "schema": "sales",
+      "name": "specialofferproduct",
+      "columns": [
+        {
+          "name": "specialofferid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "productid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "specialofferid",
+          "productid"
+        ]
+      ]
+    },
+    {
+      "id": "sales.store",
+      "schema": "sales",
+      "name": "store",
+      "columns": [
+        {
+          "name": "businessentityid",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "foreign": true
+        },
+        {
+          "name": "name",
+          "type": "\"Name\"",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "salespersonid",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": true
+        },
+        {
+          "name": "demographics",
+          "type": "xml",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "rowguid",
+          "type": "uuid",
+          "nullable": false,
+          "default": "uuid_generate_v1()",
+          "primary": false,
+          "foreign": false
+        },
+        {
+          "name": "modifieddate",
+          "type": "timestamp without time zone",
+          "nullable": false,
+          "default": "now()",
+          "primary": false,
+          "foreign": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "businessentityid"
+        ]
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "FK_Employee_Person_BusinessEntityID",
+      "child": "humanresources.employee",
+      "parent": "person.person",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_EmployeeDepartmentHistory_Department_DepartmentID",
+      "child": "humanresources.employeedepartmenthistory",
+      "parent": "humanresources.department",
+      "columns": [
+        "departmentid"
+      ],
+      "referenced_columns": [
+        "departmentid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_EmployeeDepartmentHistory_Employee_BusinessEntityID",
+      "child": "humanresources.employeedepartmenthistory",
+      "parent": "humanresources.employee",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_EmployeeDepartmentHistory_Shift_ShiftID",
+      "child": "humanresources.employeedepartmenthistory",
+      "parent": "humanresources.shift",
+      "columns": [
+        "shiftid"
+      ],
+      "referenced_columns": [
+        "shiftid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_EmployeePayHistory_Employee_BusinessEntityID",
+      "child": "humanresources.employeepayhistory",
+      "parent": "humanresources.employee",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_JobCandidate_Employee_BusinessEntityID",
+      "child": "humanresources.jobcandidate",
+      "parent": "humanresources.employee",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Address_StateProvince_StateProvinceID",
+      "child": "person.address",
+      "parent": "person.stateprovince",
+      "columns": [
+        "stateprovinceid"
+      ],
+      "referenced_columns": [
+        "stateprovinceid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BusinessEntityAddress_AddressType_AddressTypeID",
+      "child": "person.businessentityaddress",
+      "parent": "person.addresstype",
+      "columns": [
+        "addresstypeid"
+      ],
+      "referenced_columns": [
+        "addresstypeid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BusinessEntityAddress_Address_AddressID",
+      "child": "person.businessentityaddress",
+      "parent": "person.address",
+      "columns": [
+        "addressid"
+      ],
+      "referenced_columns": [
+        "addressid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BusinessEntityAddress_BusinessEntity_BusinessEntityID",
+      "child": "person.businessentityaddress",
+      "parent": "person.businessentity",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BusinessEntityContact_BusinessEntity_BusinessEntityID",
+      "child": "person.businessentitycontact",
+      "parent": "person.businessentity",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BusinessEntityContact_ContactType_ContactTypeID",
+      "child": "person.businessentitycontact",
+      "parent": "person.contacttype",
+      "columns": [
+        "contacttypeid"
+      ],
+      "referenced_columns": [
+        "contacttypeid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BusinessEntityContact_Person_PersonID",
+      "child": "person.businessentitycontact",
+      "parent": "person.person",
+      "columns": [
+        "personid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_EmailAddress_Person_BusinessEntityID",
+      "child": "person.emailaddress",
+      "parent": "person.person",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Password_Person_BusinessEntityID",
+      "child": "person.password",
+      "parent": "person.person",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Person_BusinessEntity_BusinessEntityID",
+      "child": "person.person",
+      "parent": "person.businessentity",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PersonPhone_Person_BusinessEntityID",
+      "child": "person.personphone",
+      "parent": "person.person",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PersonPhone_PhoneNumberType_PhoneNumberTypeID",
+      "child": "person.personphone",
+      "parent": "person.phonenumbertype",
+      "columns": [
+        "phonenumbertypeid"
+      ],
+      "referenced_columns": [
+        "phonenumbertypeid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_StateProvince_CountryRegion_CountryRegionCode",
+      "child": "person.stateprovince",
+      "parent": "person.countryregion",
+      "columns": [
+        "countryregioncode"
+      ],
+      "referenced_columns": [
+        "countryregioncode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_StateProvince_SalesTerritory_TerritoryID",
+      "child": "person.stateprovince",
+      "parent": "sales.salesterritory",
+      "columns": [
+        "territoryid"
+      ],
+      "referenced_columns": [
+        "territoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BillOfMaterials_Product_ComponentID",
+      "child": "production.billofmaterials",
+      "parent": "production.product",
+      "columns": [
+        "componentid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BillOfMaterials_Product_ProductAssemblyID",
+      "child": "production.billofmaterials",
+      "parent": "production.product",
+      "columns": [
+        "productassemblyid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_BillOfMaterials_UnitMeasure_UnitMeasureCode",
+      "child": "production.billofmaterials",
+      "parent": "production.unitmeasure",
+      "columns": [
+        "unitmeasurecode"
+      ],
+      "referenced_columns": [
+        "unitmeasurecode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Document_Employee_Owner",
+      "child": "production.document",
+      "parent": "humanresources.employee",
+      "columns": [
+        "owner"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Product_ProductModel_ProductModelID",
+      "child": "production.product",
+      "parent": "production.productmodel",
+      "columns": [
+        "productmodelid"
+      ],
+      "referenced_columns": [
+        "productmodelid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Product_ProductSubcategory_ProductSubcategoryID",
+      "child": "production.product",
+      "parent": "production.productsubcategory",
+      "columns": [
+        "productsubcategoryid"
+      ],
+      "referenced_columns": [
+        "productsubcategoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Product_UnitMeasure_SizeUnitMeasureCode",
+      "child": "production.product",
+      "parent": "production.unitmeasure",
+      "columns": [
+        "sizeunitmeasurecode"
+      ],
+      "referenced_columns": [
+        "unitmeasurecode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Product_UnitMeasure_WeightUnitMeasureCode",
+      "child": "production.product",
+      "parent": "production.unitmeasure",
+      "columns": [
+        "weightunitmeasurecode"
+      ],
+      "referenced_columns": [
+        "unitmeasurecode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductCostHistory_Product_ProductID",
+      "child": "production.productcosthistory",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductDocument_Document_DocumentNode",
+      "child": "production.productdocument",
+      "parent": "production.document",
+      "columns": [
+        "documentnode"
+      ],
+      "referenced_columns": [
+        "documentnode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductDocument_Product_ProductID",
+      "child": "production.productdocument",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductInventory_Location_LocationID",
+      "child": "production.productinventory",
+      "parent": "production.location",
+      "columns": [
+        "locationid"
+      ],
+      "referenced_columns": [
+        "locationid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductInventory_Product_ProductID",
+      "child": "production.productinventory",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductListPriceHistory_Product_ProductID",
+      "child": "production.productlistpricehistory",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductModelIllustration_Illustration_IllustrationID",
+      "child": "production.productmodelillustration",
+      "parent": "production.illustration",
+      "columns": [
+        "illustrationid"
+      ],
+      "referenced_columns": [
+        "illustrationid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductModelIllustration_ProductModel_ProductModelID",
+      "child": "production.productmodelillustration",
+      "parent": "production.productmodel",
+      "columns": [
+        "productmodelid"
+      ],
+      "referenced_columns": [
+        "productmodelid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductModelProductDescriptionCulture_Culture_CultureID",
+      "child": "production.productmodelproductdescriptionculture",
+      "parent": "production.culture",
+      "columns": [
+        "cultureid"
+      ],
+      "referenced_columns": [
+        "cultureid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductModelProductDescriptionCulture_ProductDescription_Pro",
+      "child": "production.productmodelproductdescriptionculture",
+      "parent": "production.productdescription",
+      "columns": [
+        "productdescriptionid"
+      ],
+      "referenced_columns": [
+        "productdescriptionid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductModelProductDescriptionCulture_ProductModel_ProductMo",
+      "child": "production.productmodelproductdescriptionculture",
+      "parent": "production.productmodel",
+      "columns": [
+        "productmodelid"
+      ],
+      "referenced_columns": [
+        "productmodelid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductProductPhoto_ProductPhoto_ProductPhotoID",
+      "child": "production.productproductphoto",
+      "parent": "production.productphoto",
+      "columns": [
+        "productphotoid"
+      ],
+      "referenced_columns": [
+        "productphotoid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductProductPhoto_Product_ProductID",
+      "child": "production.productproductphoto",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductReview_Product_ProductID",
+      "child": "production.productreview",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductSubcategory_ProductCategory_ProductCategoryID",
+      "child": "production.productsubcategory",
+      "parent": "production.productcategory",
+      "columns": [
+        "productcategoryid"
+      ],
+      "referenced_columns": [
+        "productcategoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_TransactionHistory_Product_ProductID",
+      "child": "production.transactionhistory",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_WorkOrder_Product_ProductID",
+      "child": "production.workorder",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_WorkOrder_ScrapReason_ScrapReasonID",
+      "child": "production.workorder",
+      "parent": "production.scrapreason",
+      "columns": [
+        "scrapreasonid"
+      ],
+      "referenced_columns": [
+        "scrapreasonid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_WorkOrderRouting_Location_LocationID",
+      "child": "production.workorderrouting",
+      "parent": "production.location",
+      "columns": [
+        "locationid"
+      ],
+      "referenced_columns": [
+        "locationid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_WorkOrderRouting_WorkOrder_WorkOrderID",
+      "child": "production.workorderrouting",
+      "parent": "production.workorder",
+      "columns": [
+        "workorderid"
+      ],
+      "referenced_columns": [
+        "workorderid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductVendor_Product_ProductID",
+      "child": "purchasing.productvendor",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductVendor_UnitMeasure_UnitMeasureCode",
+      "child": "purchasing.productvendor",
+      "parent": "production.unitmeasure",
+      "columns": [
+        "unitmeasurecode"
+      ],
+      "referenced_columns": [
+        "unitmeasurecode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ProductVendor_Vendor_BusinessEntityID",
+      "child": "purchasing.productvendor",
+      "parent": "purchasing.vendor",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PurchaseOrderDetail_Product_ProductID",
+      "child": "purchasing.purchaseorderdetail",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PurchaseOrderDetail_PurchaseOrderHeader_PurchaseOrderID",
+      "child": "purchasing.purchaseorderdetail",
+      "parent": "purchasing.purchaseorderheader",
+      "columns": [
+        "purchaseorderid"
+      ],
+      "referenced_columns": [
+        "purchaseorderid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PurchaseOrderHeader_Employee_EmployeeID",
+      "child": "purchasing.purchaseorderheader",
+      "parent": "humanresources.employee",
+      "columns": [
+        "employeeid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PurchaseOrderHeader_ShipMethod_ShipMethodID",
+      "child": "purchasing.purchaseorderheader",
+      "parent": "purchasing.shipmethod",
+      "columns": [
+        "shipmethodid"
+      ],
+      "referenced_columns": [
+        "shipmethodid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PurchaseOrderHeader_Vendor_VendorID",
+      "child": "purchasing.purchaseorderheader",
+      "parent": "purchasing.vendor",
+      "columns": [
+        "vendorid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Vendor_BusinessEntity_BusinessEntityID",
+      "child": "purchasing.vendor",
+      "parent": "person.businessentity",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_CountryRegionCurrency_CountryRegion_CountryRegionCode",
+      "child": "sales.countryregioncurrency",
+      "parent": "person.countryregion",
+      "columns": [
+        "countryregioncode"
+      ],
+      "referenced_columns": [
+        "countryregioncode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_CountryRegionCurrency_Currency_CurrencyCode",
+      "child": "sales.countryregioncurrency",
+      "parent": "sales.currency",
+      "columns": [
+        "currencycode"
+      ],
+      "referenced_columns": [
+        "currencycode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_CurrencyRate_Currency_FromCurrencyCode",
+      "child": "sales.currencyrate",
+      "parent": "sales.currency",
+      "columns": [
+        "fromcurrencycode"
+      ],
+      "referenced_columns": [
+        "currencycode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_CurrencyRate_Currency_ToCurrencyCode",
+      "child": "sales.currencyrate",
+      "parent": "sales.currency",
+      "columns": [
+        "tocurrencycode"
+      ],
+      "referenced_columns": [
+        "currencycode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Customer_Person_PersonID",
+      "child": "sales.customer",
+      "parent": "person.person",
+      "columns": [
+        "personid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Customer_SalesTerritory_TerritoryID",
+      "child": "sales.customer",
+      "parent": "sales.salesterritory",
+      "columns": [
+        "territoryid"
+      ],
+      "referenced_columns": [
+        "territoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Customer_Store_StoreID",
+      "child": "sales.customer",
+      "parent": "sales.store",
+      "columns": [
+        "storeid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PersonCreditCard_CreditCard_CreditCardID",
+      "child": "sales.personcreditcard",
+      "parent": "sales.creditcard",
+      "columns": [
+        "creditcardid"
+      ],
+      "referenced_columns": [
+        "creditcardid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_PersonCreditCard_Person_BusinessEntityID",
+      "child": "sales.personcreditcard",
+      "parent": "person.person",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderDetail_SalesOrderHeader_SalesOrderID",
+      "child": "sales.salesorderdetail",
+      "parent": "sales.salesorderheader",
+      "columns": [
+        "salesorderid"
+      ],
+      "referenced_columns": [
+        "salesorderid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderDetail_SpecialOfferProduct_SpecialOfferIDProductID",
+      "child": "sales.salesorderdetail",
+      "parent": "sales.specialofferproduct",
+      "columns": [
+        "specialofferid",
+        "productid"
+      ],
+      "referenced_columns": [
+        "specialofferid",
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_Address_BillToAddressID",
+      "child": "sales.salesorderheader",
+      "parent": "person.address",
+      "columns": [
+        "billtoaddressid"
+      ],
+      "referenced_columns": [
+        "addressid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_Address_ShipToAddressID",
+      "child": "sales.salesorderheader",
+      "parent": "person.address",
+      "columns": [
+        "shiptoaddressid"
+      ],
+      "referenced_columns": [
+        "addressid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_CreditCard_CreditCardID",
+      "child": "sales.salesorderheader",
+      "parent": "sales.creditcard",
+      "columns": [
+        "creditcardid"
+      ],
+      "referenced_columns": [
+        "creditcardid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_CurrencyRate_CurrencyRateID",
+      "child": "sales.salesorderheader",
+      "parent": "sales.currencyrate",
+      "columns": [
+        "currencyrateid"
+      ],
+      "referenced_columns": [
+        "currencyrateid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_Customer_CustomerID",
+      "child": "sales.salesorderheader",
+      "parent": "sales.customer",
+      "columns": [
+        "customerid"
+      ],
+      "referenced_columns": [
+        "customerid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_SalesPerson_SalesPersonID",
+      "child": "sales.salesorderheader",
+      "parent": "sales.salesperson",
+      "columns": [
+        "salespersonid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_SalesTerritory_TerritoryID",
+      "child": "sales.salesorderheader",
+      "parent": "sales.salesterritory",
+      "columns": [
+        "territoryid"
+      ],
+      "referenced_columns": [
+        "territoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeader_ShipMethod_ShipMethodID",
+      "child": "sales.salesorderheader",
+      "parent": "purchasing.shipmethod",
+      "columns": [
+        "shipmethodid"
+      ],
+      "referenced_columns": [
+        "shipmethodid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeaderSalesReason_SalesOrderHeader_SalesOrderID",
+      "child": "sales.salesorderheadersalesreason",
+      "parent": "sales.salesorderheader",
+      "columns": [
+        "salesorderid"
+      ],
+      "referenced_columns": [
+        "salesorderid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesOrderHeaderSalesReason_SalesReason_SalesReasonID",
+      "child": "sales.salesorderheadersalesreason",
+      "parent": "sales.salesreason",
+      "columns": [
+        "salesreasonid"
+      ],
+      "referenced_columns": [
+        "salesreasonid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesPerson_Employee_BusinessEntityID",
+      "child": "sales.salesperson",
+      "parent": "humanresources.employee",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesPerson_SalesTerritory_TerritoryID",
+      "child": "sales.salesperson",
+      "parent": "sales.salesterritory",
+      "columns": [
+        "territoryid"
+      ],
+      "referenced_columns": [
+        "territoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesPersonQuotaHistory_SalesPerson_BusinessEntityID",
+      "child": "sales.salespersonquotahistory",
+      "parent": "sales.salesperson",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesTaxRate_StateProvince_StateProvinceID",
+      "child": "sales.salestaxrate",
+      "parent": "person.stateprovince",
+      "columns": [
+        "stateprovinceid"
+      ],
+      "referenced_columns": [
+        "stateprovinceid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesTerritory_CountryRegion_CountryRegionCode",
+      "child": "sales.salesterritory",
+      "parent": "person.countryregion",
+      "columns": [
+        "countryregioncode"
+      ],
+      "referenced_columns": [
+        "countryregioncode"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesTerritoryHistory_SalesPerson_BusinessEntityID",
+      "child": "sales.salesterritoryhistory",
+      "parent": "sales.salesperson",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SalesTerritoryHistory_SalesTerritory_TerritoryID",
+      "child": "sales.salesterritoryhistory",
+      "parent": "sales.salesterritory",
+      "columns": [
+        "territoryid"
+      ],
+      "referenced_columns": [
+        "territoryid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_ShoppingCartItem_Product_ProductID",
+      "child": "sales.shoppingcartitem",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SpecialOfferProduct_Product_ProductID",
+      "child": "sales.specialofferproduct",
+      "parent": "production.product",
+      "columns": [
+        "productid"
+      ],
+      "referenced_columns": [
+        "productid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_SpecialOfferProduct_SpecialOffer_SpecialOfferID",
+      "child": "sales.specialofferproduct",
+      "parent": "sales.specialoffer",
+      "columns": [
+        "specialofferid"
+      ],
+      "referenced_columns": [
+        "specialofferid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Store_BusinessEntity_BusinessEntityID",
+      "child": "sales.store",
+      "parent": "person.businessentity",
+      "columns": [
+        "businessentityid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    },
+    {
+      "name": "FK_Store_SalesPerson_SalesPersonID",
+      "child": "sales.store",
+      "parent": "sales.salesperson",
+      "columns": [
+        "salespersonid"
+      ],
+      "referenced_columns": [
+        "businessentityid"
+      ],
+      "validated": true
+    }
+  ]
+}

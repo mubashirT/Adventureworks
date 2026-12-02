@@ -1,0 +1,38 @@
+digraph AdventureWorks {
+graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=1.0, splines=polyline, compound=true, fontname="Helvetica", fontsize=22, labelloc=t, label="AdventureWorks · Core relationships\n11 tables · 10 foreign keys"];
+node [shape=plain, fontname="Helvetica", fontsize=11];
+edge [color="#94a3b8", penwidth=1.0, arrowsize=0.65, fontname="Helvetica", fontsize=10];
+subgraph cluster_person {
+label="person"; fontsize=16; color="#cbd5e1"; style="rounded"; margin=18;
+"person.person" [id="table_person_person", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#e0f2fe" ALIGN="LEFT"><B>person.person</B></TD></TR></TABLE>>, tooltip="person.person: 13 columns"];
+}
+subgraph cluster_production {
+label="production"; fontsize=16; color="#cbd5e1"; style="rounded"; margin=18;
+"production.product" [id="table_production_product", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#dcfce7" ALIGN="LEFT"><B>production.product</B></TD></TR></TABLE>>, tooltip="production.product: 25 columns"];
+"production.productcategory" [id="table_production_productcategory", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#dcfce7" ALIGN="LEFT"><B>production.productcategory</B></TD></TR></TABLE>>, tooltip="production.productcategory: 4 columns"];
+"production.productsubcategory" [id="table_production_productsubcategory", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#dcfce7" ALIGN="LEFT"><B>production.productsubcategory</B></TD></TR></TABLE>>, tooltip="production.productsubcategory: 5 columns"];
+}
+subgraph cluster_purchasing {
+label="purchasing"; fontsize=16; color="#cbd5e1"; style="rounded"; margin=18;
+"purchasing.purchaseorderdetail" [id="table_purchasing_purchaseorderdetail", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#ffedd5" ALIGN="LEFT"><B>purchasing.purchaseorderdetail</B></TD></TR></TABLE>>, tooltip="purchasing.purchaseorderdetail: 11 columns"];
+"purchasing.purchaseorderheader" [id="table_purchasing_purchaseorderheader", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#ffedd5" ALIGN="LEFT"><B>purchasing.purchaseorderheader</B></TD></TR></TABLE>>, tooltip="purchasing.purchaseorderheader: 13 columns"];
+"purchasing.vendor" [id="table_purchasing_vendor", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#ffedd5" ALIGN="LEFT"><B>purchasing.vendor</B></TD></TR></TABLE>>, tooltip="purchasing.vendor: 8 columns"];
+}
+subgraph cluster_sales {
+label="sales"; fontsize=16; color="#cbd5e1"; style="rounded"; margin=18;
+"sales.customer" [id="table_sales_customer", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#fce7f3" ALIGN="LEFT"><B>sales.customer</B></TD></TR></TABLE>>, tooltip="sales.customer: 7 columns"];
+"sales.salesorderdetail" [id="table_sales_salesorderdetail", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#fce7f3" ALIGN="LEFT"><B>sales.salesorderdetail</B></TD></TR></TABLE>>, tooltip="sales.salesorderdetail: 11 columns"];
+"sales.salesorderheader" [id="table_sales_salesorderheader", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#fce7f3" ALIGN="LEFT"><B>sales.salesorderheader</B></TD></TR></TABLE>>, tooltip="sales.salesorderheader: 26 columns"];
+"sales.specialofferproduct" [id="table_sales_specialofferproduct", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#fce7f3" ALIGN="LEFT"><B>sales.specialofferproduct</B></TD></TR></TABLE>>, tooltip="sales.specialofferproduct: 4 columns"];
+}
+"production.product" -> "production.productsubcategory" [id="fk_0", tooltip="FK_Product_ProductSubcategory_ProductSubcategoryID: production.product(productsubcategoryid) → production.productsubcategory(productsubcategoryid)"];
+"production.productsubcategory" -> "production.productcategory" [id="fk_1", tooltip="FK_ProductSubcategory_ProductCategory_ProductCategoryID: production.productsubcategory(productcategoryid) → production.productcategory(productcategoryid)"];
+"purchasing.purchaseorderdetail" -> "production.product" [id="fk_2", tooltip="FK_PurchaseOrderDetail_Product_ProductID: purchasing.purchaseorderdetail(productid) → production.product(productid)"];
+"purchasing.purchaseorderdetail" -> "purchasing.purchaseorderheader" [id="fk_3", tooltip="FK_PurchaseOrderDetail_PurchaseOrderHeader_PurchaseOrderID: purchasing.purchaseorderdetail(purchaseorderid) → purchasing.purchaseorderheader(purchaseorderid)"];
+"purchasing.purchaseorderheader" -> "purchasing.vendor" [id="fk_4", tooltip="FK_PurchaseOrderHeader_Vendor_VendorID: purchasing.purchaseorderheader(vendorid) → purchasing.vendor(businessentityid)"];
+"sales.customer" -> "person.person" [id="fk_5", tooltip="FK_Customer_Person_PersonID: sales.customer(personid) → person.person(businessentityid)"];
+"sales.salesorderdetail" -> "sales.salesorderheader" [id="fk_6", tooltip="FK_SalesOrderDetail_SalesOrderHeader_SalesOrderID: sales.salesorderdetail(salesorderid) → sales.salesorderheader(salesorderid)"];
+"sales.salesorderdetail" -> "sales.specialofferproduct" [id="fk_7", tooltip="FK_SalesOrderDetail_SpecialOfferProduct_SpecialOfferIDProductID: sales.salesorderdetail(specialofferid, productid) → sales.specialofferproduct(specialofferid, productid)"];
+"sales.salesorderheader" -> "sales.customer" [id="fk_8", tooltip="FK_SalesOrderHeader_Customer_CustomerID: sales.salesorderheader(customerid) → sales.customer(customerid)"];
+"sales.specialofferproduct" -> "production.product" [id="fk_9", tooltip="FK_SpecialOfferProduct_Product_ProductID: sales.specialofferproduct(productid) → production.product(productid)"];
+}

@@ -1,0 +1,7 @@
+[server]
+headless = true
+fileWatcherType = "poll"
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

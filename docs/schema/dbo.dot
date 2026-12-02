@@ -1,0 +1,9 @@
+digraph AdventureWorks {
+graph [rankdir=LR, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=1.0, splines=polyline, compound=true, fontname="Helvetica", fontsize=22, labelloc=t, label="AdventureWorks · dbo\n1 tables · 0 foreign keys"];
+node [shape=plain, fontname="Helvetica", fontsize=11];
+edge [color="#94a3b8", penwidth=1.0, arrowsize=0.65, fontname="Helvetica", fontsize=10];
+subgraph cluster_dbo {
+label="dbo"; fontsize=16; color="#cbd5e1"; style="rounded"; margin=18;
+"dbo.awbuildversion" [id="table_dbo_awbuildversion", label=<<TABLE BORDER="1" COLOR="#cbd5e1" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD COLSPAN="3" BGCOLOR="#f1f5f9" ALIGN="LEFT"><B>dbo.awbuildversion</B></TD></TR><TR><TD PORT="in_systeminformationid" ALIGN="LEFT">PK</TD><TD ALIGN="LEFT">systeminformationid</TD><TD PORT="out_systeminformationid" ALIGN="LEFT"><FONT COLOR="#475569">smallint</FONT></TD></TR><TR><TD PORT="in_Database_Version" ALIGN="LEFT"></TD><TD ALIGN="LEFT">Database Version</TD><TD PORT="out_Database_Version" ALIGN="LEFT"><FONT COLOR="#475569">character varying(25)</FONT></TD></TR><TR><TD PORT="in_versiondate" ALIGN="LEFT"></TD><TD ALIGN="LEFT">versiondate</TD><TD PORT="out_versiondate" ALIGN="LEFT"><FONT COLOR="#475569">timestamp without time zone</FONT></TD></TR><TR><TD PORT="in_modifieddate" ALIGN="LEFT"></TD><TD ALIGN="LEFT">modifieddate</TD><TD PORT="out_modifieddate" ALIGN="LEFT"><FONT COLOR="#475569">timestamp without time zone</FONT></TD></TR></TABLE>>, tooltip="dbo.awbuildversion: 4 columns"];
+}
+}
