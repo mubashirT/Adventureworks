@@ -59,14 +59,15 @@ Use the same connection settings in pgAdmin, DBeaver, or another PostgreSQL clie
 
 The practice page groups hardcoded questions into tabs. Select a question, edit its SQL, and click **Run query** to display the result on the page. Editing alone does not execute SQL. Drafts and results stay with their question during the browser session; UI edits do not modify source files.
 
-The **Basic SQL: select, join, group by** tab contains the 20 read-only exercises (including lettered parts) from question set 1 in the supplied *AdventureWorks SQL Questions and Output Document 1.3.pdf*. Question wording, hints, page references, and sample row counts are included. The PDF has no SQL solutions, so these editors are blank until you supply your answers. The original working example is kept under **Examples**.
+The **Basic SQL: select, join, group by** tab contains the 20 read-only exercises (including lettered parts) from question set 1 in the supplied *AdventureWorks SQL Questions and Output Document 1.3.pdf*. Question wording and hints are included. Editable solutions are included for every question. The original working example is kept under **Examples**.
 
-The PDF uses 2003/2004 dates, while this imported database has sales orders from 2022-05-30 through 2025-06-29. Original exercise dates are preserved; reference output counts may differ from local results. Table-creation, update, and delete exercises 19a-25 have been removed from the first set.
+The basic exercises use 2023 and 2024, two complete years within the imported sales data (2022-05-30 through 2025-06-29). Dates have been updated in both the questions and their SQL solutions. Table-creation, update, and delete exercises 19a-25 have been removed from the first set.
 
-The **Intermediate SQL: CTEs Window functions** tab contains six self-practice exercises covering customer retention, product ranking, territory growth, unsold inventory, cumulative vacation hours, and shipping delays. Each includes the supplied tables, expected output columns, and applicable rules and sort order. `INTERMEDIATE_SQL_QUESTIONS` stores these exercises with blank SQL fields for your solutions. Supplied dates and SQL terminology are preserved.
+The **Intermediate SQL: CTEs Window functions** tab contains six easy exercises: customer spending with a CTE, product price ranks, previous order amounts with LAG, product stock with a CTE, running vacation hours, and customer average order amounts. Each uses one main concept and at most two tables. Matching editable solutions are included.
 
-The **business questions** practice tab contains eight business diagnostics exercises, stored in `BUSINESS_QUESTIONS` in `questions.py`. Each includes the supplied metrics, tables, expected columns, filters, and sort order. SQL editors are blank for your solutions.
+The **business questions** tab contains eight easy questions: discounted versus full-price sales, top customers, repeat customers, salesperson totals, vendor order counts, online versus reseller sales, monthly sales, and scrap quantities by reason. Most use a single table; the others use one join. Prompts and expected columns match the simplified solutions.
 
+All 14 exercises in these two tabs use the available dataset without historical-year restrictions. The basic set remains unchanged. Existing intermediate/business editors load the revised answer once and clear stale results; subsequent user edits remain editable.
 With the PostgreSQL container running, install the Python dependencies and start the page:
 
 ```sh
@@ -76,7 +77,9 @@ uv run streamlit run app.py --server.address 127.0.0.1
 
 Open [http://localhost:8501](http://localhost:8501). The Python environment uses Python 3.13, with dependencies recorded in `pyproject.toml` and pinned in `uv.lock`. The application reads the existing `.env` password and port. Optional environment variables `POSTGRES_HOST`, `POSTGRES_DB`, and `POSTGRES_USER` override the local defaults; environment variables take precedence over `.env`.
 
-Add a hardcoded entry to the appropriate question tuple in `questions.py`, or fill in an existing exercise's `sql` field when you have solved it:
+The 34 supplied exercises have tested PostgreSQL and SQLite solutions in `solutions.py`. The app chooses the correct dialect automatically. Use **Restore solution** to reload an answer after editing. See [solution conventions](docs/sql-solutions.md) for interpretation choices.
+
+Add new exercises to the appropriate tuple in `questions.py`:
 
 ```python
 Question(
@@ -159,7 +162,8 @@ The setup script checks an existing database instead of reimporting over it. The
 compose.yaml          PostgreSQL service, health check, port, and persistent volume
 .env.example          Example connection configuration
 app.py                Streamlit question, SQL editor, Run button, and results
-questions.py          Hardcoded questions and starting SQL queries
+questions.py          Hardcoded questions with populated SQL defaults
+solutions.py          PostgreSQL and SQLite solutions for all 34 exercises
 query_runner.py       PostgreSQL query execution and result preview
 pyproject.toml        Python application dependencies
 uv.lock               Reproducible Python dependency versions

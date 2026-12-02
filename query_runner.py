@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import os
 import sqlite3
+import re
 import tomllib
 from contextlib import closing
 from pathlib import Path
@@ -33,6 +34,7 @@ def database_backend():
 def open_sqlite(directory=None):
     directory = Path(directory or ROOT / "sqlite").resolve()
     connection = sqlite3.connect(":memory:", uri=True)
+    connection.create_function("regexp", 2, lambda pattern, text: int(re.search(pattern, text or "") is not None), deterministic=True)
     try:
         for schema in SCHEMAS:
             path = directory / f"{schema}.sqlite3"

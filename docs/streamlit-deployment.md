@@ -16,7 +16,7 @@ Open port 8502. The caption should read **Database: SQLite**. Queries should use
 
 ## Deploy
 
-1. Push this repository to a GitHub repository you control. Include `app.py`, `questions.py`, `query_runner.py`, `sql_compatibility.py`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.streamlit/config.toml`, and **all files in `sqlite/`**. Keep `.env`, `.venv/`, and `.streamlit/secrets.toml` out of Git. The raw Microsoft CSV files under ignored `data/` are not needed for hosting.
+1. Push this repository to a GitHub repository you control. Include `app.py`, `questions.py`, `query_runner.py`, `sql_compatibility.py`, `solutions.py`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.streamlit/config.toml`, and **all files in `sqlite/`**. Keep `.env`, `.venv/`, and `.streamlit/secrets.toml` out of Git. The raw Microsoft CSV files under ignored `data/` are not needed for hosting.
 2. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app, select your GitHub repository and branch, and set the entrypoint to **`app.py`**. Choose **Python 3.13** in Advanced settings.
 3. Set the following in the app's Advanced settings / Secrets, then deploy:
 

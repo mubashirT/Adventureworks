@@ -62,9 +62,9 @@ class SQLiteTests(unittest.TestCase):
         page.selectbox(key='question_basic-sql').set_value('basic-5').run()
         self.assertTrue(any('REGEXP' in item.value for item in page.info))
         page.selectbox(key='question_intermediate-sql').set_value('intermediate-6').run()
-        self.assertTrue(any('DATEDIFF()' in item.value for item in page.info))
+        self.assertFalse(any('DATEDIFF()' in item.value for item in page.info))
         page.selectbox(key='question_business').set_value('business-7').run()
-        self.assertTrue(any('DATENAME' in item.value for item in page.info))
+        self.assertIn('strftime', page.text_area(key='sql_business-7').value)
         self.assertFalse(page.exception)
         with patch.dict(os.environ, {'DB_BACKEND': 'postgres'}):
             page.run()

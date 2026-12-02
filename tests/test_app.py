@@ -14,6 +14,43 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class AppTests(unittest.TestCase):
+    def test_updated_basic_dates_replace_old_session_query(self):
+        page = AppTest.from_file(str(ROOT / "app.py"))
+        page.session_state['question_basic-sql'] = 'basic-2'
+        page.session_state['sql_basic-2'] = "SELECT '2003-12-01' AS old_date;"
+        page.session_state['result_basic-2'] = {'error': 'Old empty result'}
+        page.run()
+        self.assertFalse(page.exception)
+        query = page.text_area(key='sql_basic-2').value
+        self.assertIn('2023-12-01', query)
+        self.assertNotIn('2003', query)
+        self.assertTrue(any('December 2023' in item.value for item in page.markdown))
+        self.assertFalse(any(item.value == 'Old empty result' for item in page.error))
+
+    def test_simplified_exercises_replace_old_answers_and_results_once(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            page = AppTest.from_file(str(ROOT / "app.py"))
+            page.session_state['sql_intermediate-1'] = 'SELECT 999 AS old_answer;'
+            page.session_state['result_intermediate-1'] = {'error': 'Old exercise result'}
+            page.run()
+            self.assertIn('customer_spending', page.text_area(key='sql_intermediate-1').value)
+            self.assertFalse(any(item.value == 'Old exercise result' for item in page.error))
+            self.assertEqual(page.session_state['previous_query_drafts']['intermediate-1'], 'SELECT 999 AS old_answer;')
+            page.text_area(key='sql_intermediate-1').set_value('SELECT 17 AS my_edit;').run()
+            self.assertEqual(page.text_area(key='sql_intermediate-1').value, 'SELECT 17 AS my_edit;')
+            connect.assert_not_called()
+
+    def test_restore_solution_preserves_editability_without_running_sql(self):
+        with patch("query_runner.psycopg.connect") as connect:
+            page = AppTest.from_file(str(ROOT / "app.py")).run()
+            solution = page.text_area(key="sql_basic-1a").value
+            page.text_area(key="sql_basic-1a").set_value("SELECT 17 AS draft;").run()
+            self.assertEqual(page.text_area(key="sql_basic-1a").value, "SELECT 17 AS draft;")
+            page.button(key="restore_basic-1a").click().run()
+            self.assertEqual(page.text_area(key="sql_basic-1a").value, solution)
+            self.assertFalse(page.exception)
+            connect.assert_not_called()
+
     def test_older_question_objects_render_without_new_optional_fields(self):
         legacy = SimpleNamespace(**{key: value for key, value in vars(BASIC_SQL_QUESTIONS[0]).items()
                                    if key not in {"tables", "expected_columns", "rule", "sort"}})
@@ -21,7 +58,7 @@ class AppTests(unittest.TestCase):
         with patch("questions.QUESTION_SETS", (group,)):
             page = AppTest.from_file(str(ROOT / "app.py")).run()
         self.assertFalse(page.exception)
-        self.assertEqual(page.text_area[0].value, "")
+        self.assertIn("SELECT", page.text_area[0].value)
 
     def test_page_loads_without_executing_sql(self):
         with patch("query_runner.psycopg.connect") as connect:
@@ -30,7 +67,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual([tab.label for tab in page.tabs], ["Basic SQL: select, join, group by", "Intermediate SQL: CTEs Window functions", "business questions", "Examples"])
         self.assertEqual(len(page.text_area), 4)
         self.assertEqual(len(page.selectbox(key="question_basic-sql").options), 20)
-        self.assertEqual(page.text_area(key="sql_basic-1a").value, "")
+        self.assertIn("SELECT", page.text_area(key="sql_basic-1a").value)
         self.assertEqual(page.button[0].label, "Run query")
         connect.assert_not_called()
 
@@ -41,45 +78,45 @@ class AppTests(unittest.TestCase):
             for number in range(1, 9):
                 page.selectbox(key="question_business").set_value(f"business-{number}").run()
                 self.assertFalse(page.exception)
-                self.assertEqual(page.text_area(key=f"sql_business-{number}").value, "")
+                self.assertIn("SELECT", page.text_area(key=f"sql_business-{number}").value)
                 content = "\n".join(item.value for item in page.markdown)
-                for label in ("**Tables:**", "**Expected columns:**", "**Metrics to compute:**", "**Sort:**"):
+                for label in ("**Tables:**", "**Expected columns:**", "**Sort:**"):
                     self.assertIn(label, content)
                 if number == 5:
-                    self.assertIn("at least 10 purchase orders", content)
+                    self.assertIn("Count each purchase order once", content)
             connect.assert_not_called()
 
-    def test_intermediate_exercise_details_without_solutions(self):
+    def test_intermediate_exercise_details_with_solutions(self):
         with patch("query_runner.psycopg.connect") as connect:
             page = AppTest.from_file(str(ROOT / "app.py")).run()
             picker = page.selectbox(key="question_intermediate-sql")
             self.assertEqual(len(picker.options), 6)
             for number in range(1, 7):
                 page.selectbox(key="question_intermediate-sql").set_value(f"intermediate-{number}").run()
-                self.assertEqual(page.text_area(key=f"sql_intermediate-{number}").value, "")
+                self.assertIn("SELECT", page.text_area(key=f"sql_intermediate-{number}").value)
                 content = "\n".join(item.value for item in page.markdown)
                 self.assertIn("**Tables:**", content)
                 self.assertIn("**Expected columns:**", content)
                 if number == 2:
                     self.assertIn("DENSE_RANK()", content)
                 if number == 5:
-                    self.assertIn("EndDate IS NULL", content)
+                    self.assertIn("ROWS frame", content)
                 if number == 6:
-                    self.assertIn("DaysToShip descending", content)
+                    self.assertIn("AVG() OVER", content)
                 self.assertFalse(page.exception)
             connect.assert_not_called()
 
     def test_all_pdf_question_numbers_including_lettered_parts(self):
         numbers = ["1a", "1b", *map(str, range(2, 10)), "10a", "10b", *map(str, range(11, 19))]
         self.assertEqual([q.id for q in BASIC_SQL_QUESTIONS], [f"basic-{n}" for n in numbers])
-        self.assertTrue(all(not q.sql for q in BASIC_SQL_QUESTIONS))
+        self.assertTrue(all(q.sql.strip() for q in BASIC_SQL_QUESTIONS))
 
     def test_draft_survives_switching_without_executing(self):
         with patch("query_runner.psycopg.connect") as connect:
             page = AppTest.from_file(str(ROOT / "app.py")).run()
             page.text_area(key="sql_basic-1a").set_value("SELECT 17 AS draft;").run()
             page.selectbox(key="question_basic-sql").set_value("basic-1b").run()
-            self.assertEqual(page.text_area(key="sql_basic-1b").value, "")
+            self.assertIn("SELECT", page.text_area(key="sql_basic-1b").value)
             page.selectbox(key="question_basic-sql").set_value("basic-1a").run()
             self.assertEqual(page.text_area(key="sql_basic-1a").value, "SELECT 17 AS draft;")
             self.assertFalse(page.exception)
