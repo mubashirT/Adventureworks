@@ -83,7 +83,7 @@ The **Dashboards** sidebar section includes **Sales dashboard** for sales, order
 
 Open **AI data chat** in the same section to ask questions and generate charts or tables. Enter an OpenRouter API key in the page's password field, or set `OPENROUTER_API_KEY` in your local `.env` or Streamlit secrets. The chat uses `openrouter/free`, which routes requests to available free models with tool support.
 
-The chat inspects the reporting schema and runs read-only SQL against the bundled SQLite sales, production, and purchasing data, even when other pages use PostgreSQL. OpenRouter receives chat messages, schema details, and a small preview of query results. The app renders tables and charts locally and shows the SQL it ran.
+The chat inspects the reporting schema and runs read-only SQL against the bundled SQLite sales, production, and purchasing data, even when other pages use PostgreSQL. OpenRouter receives chat messages, schema details, and a small preview of query results. The app renders tables and charts locally and shows the SQL it ran. If the model returns no summary after running queries, the chat automatically retries the summary up to twice using the existing results, without rerunning SQL. If a summary is still unavailable, the query results remain visible.
 
 The 34 supplied exercises have tested PostgreSQL and SQLite solutions in `solutions.py`. The app chooses the correct dialect automatically. Use **Restore solution** to reload an answer after editing. See [solution conventions](docs/sql-solutions.md) for interpretation choices.
 

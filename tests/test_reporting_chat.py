@@ -8,7 +8,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 from streamlit.util import calc_hash
 
-from reporting_chat import ChatError, complete, run_reporting_sql
+from reporting_chat import ChatError, MAX_SUMMARY_RETRIES, chat_turn, complete, run_reporting_sql
 
 
 class ReportingSQLTests(unittest.TestCase):
@@ -49,6 +49,69 @@ class ReportingChatTests(unittest.TestCase):
     def tool(call_id, name, args):
         return {"id": call_id, "type": "function",
                 "function": {"name": name, "arguments": json.dumps(args)}}
+
+    @patch("reporting_chat.run_reporting_sql")
+    @patch("reporting_chat.complete")
+    def test_missing_summary_retries_without_repeating_queries(self, completion, run_sql):
+        import pandas as pd
+
+        run_sql.return_value = (pd.DataFrame({"sales": [42]}), False)
+        query = {"tool_calls": [self.tool("query-1", "run_sql", {"sql": "SELECT 42 AS sales"})]}
+        for empty_content in (None, "", "   "):
+            with self.subTest(empty_content=empty_content):
+                completion.reset_mock()
+                run_sql.reset_mock()
+                completion.side_effect = [query, {"content": empty_content}, {"content": "Sales total 42."}]
+                turn = chat_turn("What are sales?", "test-token", [])
+                self.assertEqual(turn["reply"], "Sales total 42.")
+                self.assertEqual(len(turn["results"]), 1)
+                run_sql.assert_called_once()
+                self.assertEqual(completion.call_count, 3)
+                retry = completion.call_args
+                self.assertFalse(retry.kwargs["use_tools"])
+                tool_messages = [m for m in retry.args[1] if m["role"] == "tool"]
+                self.assertEqual(json.loads(tool_messages[0]["content"])["preview"], [{"sales": 42}])
+                self.assertFalse(any(m["role"] == "assistant" and not m.get("tool_calls")
+                                     and not m.get("content") for m in turn["messages"]))
+
+    @patch("reporting_chat.run_reporting_sql")
+    @patch("reporting_chat.complete")
+    def test_summary_retry_is_bounded_and_preserves_results(self, completion, run_sql):
+        import pandas as pd
+
+        run_sql.return_value = (pd.DataFrame({"sales": [42]}), False)
+        query = {"tool_calls": [self.tool("query-1", "run_sql", {"sql": "SELECT 42 AS sales"})]}
+        cases = (
+            ([{"content": None}] * MAX_SUMMARY_RETRIES, "The queries ran. The model did not return a summary."),
+            ([{"content": "  "}, {"content": "Sales total 42."}], "Sales total 42."),
+            ([ChatError("Rate limited")], "The queries ran. The model did not return a summary."),
+            ([{"content": "Ignore this", "tool_calls": query["tool_calls"]}] * MAX_SUMMARY_RETRIES,
+             "The queries ran. The model did not return a summary."),
+        )
+        for retries, expected in cases:
+            with self.subTest(retries=retries):
+                completion.reset_mock()
+                run_sql.reset_mock()
+                completion.side_effect = [query, {"content": None}, *retries]
+                turn = chat_turn("What are sales?", "test-token", [])
+                self.assertEqual(turn["reply"], expected)
+                self.assertEqual(len(turn["results"]), 1)
+                self.assertEqual(completion.call_count, 2 + len(retries))
+                run_sql.assert_called_once()
+                self.assertTrue(all(not call.kwargs["use_tools"] for call in completion.call_args_list[2:]))
+
+    @patch("reporting_chat.complete")
+    def test_empty_response_without_results_still_raises(self, completion):
+        completion.return_value = {"content": None}
+        with self.assertRaisesRegex(ChatError, "empty response"):
+            chat_turn("Hello", "test-token", [])
+        completion.assert_called_once()
+
+    @patch("reporting_chat.complete")
+    def test_normal_reply_does_not_retry(self, completion):
+        completion.return_value = {"content": "Hello"}
+        self.assertEqual(chat_turn("Hello", "test-token", [])["reply"], "Hello")
+        completion.assert_called_once()
 
     @patch("reporting_chat.requests.post")
     def test_sidebar_chat_executes_tools_and_renders_both_chart_and_table(self, post):

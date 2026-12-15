@@ -18,6 +18,7 @@ OPENROUTER_MODEL = "openrouter/free"
 MAX_RESULT_ROWS = 200
 PREVIEW_ROWS = 8
 MAX_TOOL_CALLS = 10
+MAX_SUMMARY_RETRIES = 2
 CONTEXT_TURNS = 4
 VISIBLE_TURNS = 12
 SQL_TIMEOUT = 5
@@ -244,7 +245,25 @@ def chat_turn(prompt, api_key, history):
             if not isinstance(reply, str) or not reply.strip():
                 if not results:
                     raise ChatError("OpenRouter returned an empty response.")
-                reply = "The queries ran. The model did not return a summary."
+                summary_messages = [
+                    {"role": "system", "content": SYSTEM_PROMPT}, *previous, *messages,
+                    {"role": "user", "content": (
+                        "Summarize the existing query results to answer my question. "
+                        "State any assumptions and limitations. Do not run more tools."
+                    )},
+                ]
+                reply = None
+                for _ in range(MAX_SUMMARY_RETRIES):
+                    try:
+                        summary = complete(api_key, summary_messages, use_tools=False)
+                    except ChatError:
+                        break
+                    content = summary.get("content")
+                    if not summary.get("tool_calls") and isinstance(content, str) and content.strip():
+                        reply = content
+                        break
+                if not isinstance(reply, str) or not reply.strip():
+                    reply = "The queries ran. The model did not return a summary."
             messages.append({"role": "assistant", "content": reply})
             return {"prompt": prompt, "reply": reply, "messages": messages,
                     "results": results, "displays": displays}
