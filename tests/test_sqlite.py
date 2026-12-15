@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sqlite3
 import unittest
+import streamlit as st
 from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
@@ -12,6 +13,10 @@ from query_runner import ROOT, database_backend, open_sqlite, run_query
 
 class SQLiteTests(unittest.TestCase):
     def setUp(self):
+        editor = patch('sql_editor.render_sql_editor', side_effect=lambda value, **kw:
+                       st.text_area('SQL query', key=kw['key']))
+        editor.start()
+        self.addCleanup(editor.stop)
         self.config = patch.dict(os.environ, {"DB_BACKEND": "sqlite"})
         self.config.start()
         self.addCleanup(self.config.stop)

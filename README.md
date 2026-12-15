@@ -57,7 +57,9 @@ Use the same connection settings in pgAdmin, DBeaver, or another PostgreSQL clie
 
 ## Streamlit SQL practice
 
-The practice page groups hardcoded questions into tabs. Select a question, edit its SQL, and click **Run query** to display the result on the page. Editing alone does not execute SQL. Drafts and results stay with their question during the browser session; UI edits do not modify source files.
+The sidebar lists section links directly beneath **Week 1: Foundations** and **Week 2: Dimensional Modeling**, with the current section highlighted. Each reading topic has its own page and URL. **Next** and **Previous** buttons at the bottom move through the sections in course order, including between weeks. Week 1 also has SQL practice containing the existing Basic, Intermediate, Business, and Examples tabs; it remains the default landing page. Reading content lives in `reading.py`; its `##` headings define the section pages, which do not require a database connection.
+
+The practice page groups hardcoded questions into tabs. Select a question, edit its SQL, and click **Run query** to display the result on the page. The Ace editor provides SQL syntax highlighting, line numbers, indentation, and autocomplete as you type (or press **Ctrl+Space**). **Format SQL** indents the query and uppercases SQL keywords without executing it. Suggestions cover SQL keywords and words in the editor, rather than live database schema lookups. Editing alone does not execute SQL. Drafts and results stay with their question and database backend during the browser session; UI edits do not modify source files. Switching backends loads that backend's draft or matching solution instead of carrying over another dialect's SQL.
 
 The **Basic SQL: select, join, group by** tab contains the 20 read-only exercises (including lettered parts) from question set 1 in the supplied *AdventureWorks SQL Questions and Output Document 1.3.pdf*. Question wording and hints are included. Editable solutions are included for every question. The original working example is kept under **Examples**.
 
@@ -76,6 +78,12 @@ uv run streamlit run app.py --server.address 127.0.0.1
 ```
 
 Open [http://localhost:8501](http://localhost:8501). The Python environment uses Python 3.13, with dependencies recorded in `pyproject.toml` and pinned in `uv.lock`. The application reads the existing `.env` password and port. Optional environment variables `POSTGRES_HOST`, `POSTGRES_DB`, and `POSTGRES_USER` override the local defaults; environment variables take precedence over `.env`.
+
+The **Dashboards** sidebar section includes **Sales dashboard** for sales, orders, unique customers, and average order value, with year and channel filters, monthly trends, and sales by product category and territory. **SQL practice dashboards** visualizes four exercises covering December 2023 subtotals, category and territory sales, top customers, and sales channels. Each exercise includes its original question, SQL for the active database, and result table.
+
+Open **AI data chat** in the same section to ask questions and generate charts or tables. Enter an OpenRouter API key in the page's password field, or set `OPENROUTER_API_KEY` in your local `.env` or Streamlit secrets. The chat uses `openrouter/free`, which routes requests to available free models with tool support.
+
+The chat inspects the reporting schema and runs read-only SQL against the bundled SQLite sales, production, and purchasing data, even when other pages use PostgreSQL. OpenRouter receives chat messages, schema details, and a small preview of query results. The app renders tables and charts locally and shows the SQL it ran.
 
 The 34 supplied exercises have tested PostgreSQL and SQLite solutions in `solutions.py`. The app chooses the correct dialect automatically. Use **Restore solution** to reload an answer after editing. See [solution conventions](docs/sql-solutions.md) for interpretation choices.
 
@@ -156,6 +164,21 @@ docker --context orbstack compose exec -T -w /import postgres \
 
 The setup script checks an existing database instead of reimporting over it. The initial import uses a single transaction and stops on the first error. `import.log` contains the import output, and `data/manifest.json` records source SHA-256 hashes and expected row counts for every supplied CSV file. Avoid `docker compose down -v` unless you intend to delete this database's persistent data.
 
+## Data generation and star-schema loads
+
+Open **Week 2: Dimensional Modeling → Data management** to generate Faker customers and internet orders in
+AdventureWorks, run full or partial star-schema loads, and truncate the star tables.
+Both PostgreSQL and SQLite are supported. Partial loads optionally select an inclusive
+order-date range and upsert sales without duplicates. See [data management](docs/data-management.md)
+for CLI commands, storage details, and the limits of observed customer history. You can also
+create customers without orders, record repeat sales, set dated address moves, and update
+product costs/prices to test the California-to-Texas scenario. Recorded move history and
+scenario sale costs survive full star rebuilds; a built-in history report compares regions and margins.
+
+The **Reset AdventureWorks** section restores the selected PostgreSQL or SQLite source
+to the original 69 tables and 759,240 rows, removes test/schema changes, and clears the
+star schema after explicit confirmation. Include `assets/reset/` when deploying.
+
 ## Project layout
 
 ```text
@@ -165,12 +188,15 @@ app.py                Streamlit question, SQL editor, Run button, and results
 questions.py          Hardcoded questions with populated SQL defaults
 solutions.py          PostgreSQL and SQLite solutions for all 34 exercises
 query_runner.py       PostgreSQL query execution and result preview
+data_management.py    Streamlit source generation and star load controls
+data_pipeline.py      Shared PostgreSQL and SQLite management operations
 pyproject.toml        Python application dependencies
 uv.lock               Reproducible Python dependency versions
 tests/                UI and live database checks
 scripts/setup.sh      Prepare, start, import, and verify
 scripts/prepare.py    Convert source files and generate import/verification SQL
 scripts/diagram.py    Generate diagrams from PostgreSQL catalog metadata
+scripts/manage_data.py CLI for fake data, full/partial loads, and star truncation
 docs/schema/          Schema diagrams, editable sources, and catalog metadata
 vendor/               Upstream PostgreSQL schema, license, and provenance
 data/                 Generated data, manifest, and SQL; ignored by Git

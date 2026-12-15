@@ -5,15 +5,79 @@ from unittest.mock import patch
 from types import SimpleNamespace
 
 import psycopg
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from query_runner import MAX_ROWS, run_query, unique_names
 from questions import BASIC_SQL_QUESTIONS, QuestionSet
+from solutions import SQLITE_SOLUTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class AppTests(unittest.TestCase):
+    def setUp(self):
+        # AppTest cannot drive third-party iframes. Exercise draft/execution
+        # behavior through a native widget; verify Ace separately.
+        editor = patch('sql_editor.render_sql_editor', side_effect=lambda value, **kw:
+                       st.text_area('SQL query', key=kw['key']))
+        editor.start()
+        self.addCleanup(editor.stop)
+
+    def test_format_sql_preserves_literals_without_running_query(self):
+        with patch('query_runner.psycopg.connect') as connect:
+            page = AppTest.from_file(str(ROOT / 'app.py')).run()
+            page.text_area(key='sql_basic-1a').set_value("select 'Keep Case' as label from sales.customer where customerid = 1;").run()
+            page.button(key='format_basic-1a').click().run()
+            formatted = page.text_area(key='sql_basic-1a').value
+            self.assertIn('SELECT', formatted)
+            self.assertIn('\nFROM', formatted)
+            self.assertIn("'Keep Case'", formatted)
+            self.assertFalse(page.exception)
+            connect.assert_not_called()
+
+    def test_database_switch_keeps_drafts_and_results_separate(self):
+        with patch.dict(os.environ, {'DB_BACKEND':'sqlite'}):
+            page = AppTest.from_file(str(ROOT / 'app.py')).run()
+            page.selectbox(key='question_basic-sql').set_value('basic-8').run()
+            self.assertIn('strftime', page.text_area(key='sql_basic-8').value)
+            custom = "SELECT strftime('%Y', '2024-01-01') AS my_year;"
+            page.text_area(key='sql_basic-8').set_value(custom).run()
+            page.session_state['result_sqlite_basic-8'] = {'error':'SQLite-only result'}
+            page.run()
+        with patch.dict(os.environ, {'DB_BACKEND':'postgres'}):
+            page.run()
+            self.assertNotIn('strftime', page.text_area(key='sql_basic-8').value)
+            self.assertIn('EXTRACT', page.text_area(key='sql_basic-8').value)
+            self.assertFalse(any(item.value == 'SQLite-only result' for item in page.error))
+            page.text_area(key='sql_basic-8').set_value('SELECT 17 AS pg_draft;').run()
+        with patch.dict(os.environ, {'DB_BACKEND':'sqlite'}):
+            page.run()
+            self.assertEqual(page.text_area(key='sql_basic-8').value, custom)
+            self.assertTrue(any(item.value == 'SQLite-only result' for item in page.error))
+        with patch.dict(os.environ, {'DB_BACKEND':'postgres'}):
+            page.run()
+            self.assertEqual(page.text_area(key='sql_basic-8').value, 'SELECT 17 AS pg_draft;')
+            self.assertFalse(page.exception)
+            page.selectbox(key='question_basic-sql').set_value('basic-9').run()
+        with patch.dict(os.environ, {'DB_BACKEND':'sqlite'}):
+            page.run()
+            page.selectbox(key='question_basic-sql').set_value('basic-8').run()
+            self.assertEqual(page.text_area(key='sql_basic-8').value, custom)
+        with patch.dict(os.environ, {'DB_BACKEND':'postgres'}):
+            page.run()
+            self.assertEqual(page.text_area(key='sql_basic-8').value, 'SELECT 17 AS pg_draft;')
+
+    def test_legacy_sqlite_default_is_replaced_in_postgres_session(self):
+        with patch.dict(os.environ, {'DB_BACKEND':'postgres'}):
+            page = AppTest.from_file(str(ROOT / 'app.py'))
+            page.session_state['question_basic-sql'] = 'basic-8'
+            page.session_state['sql_basic-8'] = SQLITE_SOLUTIONS['basic-8']
+            page.session_state['solutions_loaded_postgres_basic-8'] = True
+            page.run()
+            self.assertNotIn('strftime', page.text_area(key='sql_basic-8').value)
+            self.assertFalse(page.exception)
+
     def test_updated_basic_dates_replace_old_session_query(self):
         page = AppTest.from_file(str(ROOT / "app.py"))
         page.session_state['question_basic-sql'] = 'basic-2'
@@ -141,6 +205,28 @@ class AppTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("RUN_DB_TESTS") == "1", "Set RUN_DB_TESTS=1 for live PostgreSQL tests")
 class DatabaseTests(unittest.TestCase):
+    setUp = AppTests.setUp
+
+    def test_run_uses_the_displayed_database_after_switching(self):
+        with patch.dict(os.environ, {'DB_BACKEND':'sqlite'}):
+            page = AppTest.from_file(str(ROOT / 'app.py')).run()
+            page.selectbox(key='question_basic-sql').set_value('basic-8').run()
+            page.button(key='run_basic-8').click().run()
+            self.assertFalse(page.error)
+            self.assertFalse(page.dataframe[0].value.empty)
+        with patch.dict(os.environ, {'DB_BACKEND':'postgres'}):
+            page.run()
+            page.button(key='run_basic-8').click().run()
+            self.assertFalse(page.error)
+            self.assertFalse(page.dataframe[0].value.empty)
+            page.text_area(key='sql_basic-8').set_value("SELECT strftime('%Y', CURRENT_TIMESTAMP);")
+            page.button(key='run_basic-8').click().run()
+            self.assertTrue(any('Restore solution' in item.value for item in page.error))
+            page.button(key='restore_basic-8').click().run()
+            page.button(key='run_basic-8').click().run()
+            self.assertFalse(page.error)
+            self.assertFalse(page.exception)
+
     def test_button_runs_edited_sql(self):
         page = AppTest.from_file(str(ROOT / "app.py")).run()
         self.assertEqual(len(page.dataframe), 0)

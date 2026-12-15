@@ -1,0 +1,25 @@
+check,passed,detail
+New source customers,True,Expected +2 customers
+New source orders and lines,True,Expected +6 orders and +6 lines
+Star unchanged until partial load,True,Source changes were staged without automatically refreshing the star
+Partial insert count,True,Expected six inserted facts
+Fact count reconciliation,True,Baseline facts + six new sales lines
+All baseline facts preserved,True,"Compared every stored column in 60,409 baseline facts"
+Revenue delta,True,Expected 701.471000
+Profit delta,True,Expected 242.212100
+SCD2 version growth,True,Two initial new-customer versions plus two moved-customer versions
+Unique customer growth,True,Expected +2 natural customer keys
+Customer 11015: two versions,True,Expected California history and Texas current version
+Customer 11015: effective dates,True,Contiguous start-inclusive / end-exclusive boundary on July 1
+Customer 11015: one current version,True,Exactly one current row
+Customer 11015: historical geography,True,Pre-move sale stays California; post-move sale is Texas
+Customer 11015: distinct surrogate keys,True,Each sale uses its correct historical dimension key
+Customer 30129: two versions,True,Expected California history and Texas current version
+Customer 30129: effective dates,True,Contiguous start-inclusive / end-exclusive boundary on July 1
+Customer 30129: one current version,True,Exactly one current row
+Customer 30129: historical geography,True,Pre-move sale stays California; post-move sale is Texas
+Customer 30129: distinct surrogate keys,True,Each sale uses its correct historical dimension key
+No duplicate fact keys,True,Duplicate groups: 0
+All dimension links resolve,True,Orphan facts: 0
+No overlapping customer versions,True,Overlapping pairs: 0
+Repeat partial is idempotent,True,No new facts and exact stored facts/totals unchanged on rerun

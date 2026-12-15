@@ -1,0 +1,11 @@
+customer_id,full_name,state_province,year,quarter,category,sales_lines,units,revenue,cost,gross_profit
+11015,Chloe Young,California,2024,2,Accessories,2,2,180.98000000,67.6865,113.29350000
+11015,Chloe Young,California,2024,2,Bikes,1,1,2319.99000000,1265.6195,1054.37050000
+11015,Chloe Young,California,2026,1,Bikes,1,2,180.000,120.0,60.000
+11015,Chloe Young,Texas,2026,3,Bikes,1,1,85.000,60.0,25.000
+11016,Wyatt Hill,California,2024,3,Accessories,2,2,37.29000000,13.9465,23.34350000
+11016,Wyatt Hill,California,2024,3,Bikes,1,1,2294.99000000,1251.9813,1043.00870000
+11016,Wyatt Hill,California,2026,1,Accessories,1,1,34.9900,13.0863,21.9037
+30129,Marilyn Turner,California,2026,1,Bikes,1,1,95.000,60.0,35.000
+30129,Marilyn Turner,Texas,2026,3,Bikes,1,3,240.000,180.0,60.000
+30130,Kyle Rodriguez,California,2026,2,Accessories,1,2,66.481000,26.1726,40.308400

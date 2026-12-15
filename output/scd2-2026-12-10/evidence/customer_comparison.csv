@@ -1,0 +1,5 @@
+customer_id,full_name,role,before_sales_lines,before_revenue,before_gross_profit,after_sales_lines,after_revenue,after_gross_profit,revenue_delta,gross_profit_delta
+11015,Chloe Young,Existing customer - moves,3,2500.97000000,1167.66400000,5,2765.97000000,1252.66400000,265.00000000,85.00000000
+11016,Wyatt Hill,Existing customer - stays,3,2332.28000000,1066.35220000,4,2367.27000000,1088.25590000,34.99000000,21.90370000
+30129,Marilyn Turner,New customer - moves,0,0,0,2,335.000,95.000,335.000,95.000
+30130,Kyle Rodriguez,New customer - stays,0,0,0,1,66.481000,40.308400,66.481000,40.308400

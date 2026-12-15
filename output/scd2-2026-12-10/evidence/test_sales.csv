@@ -1,0 +1,7 @@
+order_id,line_number,customer_id,full_name,customer_sk,city,state_province,territory_name,full_date,quarter,product_id,product_name,category,order_qty,unit_price,unit_discount,line_total,standard_cost,net_profit
+75135,121329,11015,Chloe Young,19155,Burbank,California,Southwest,2026-02-10,1,771,"Mountain-100 Silver, 38",Bikes,2,100.0,0.10,180.000,60.0,60.000
+75136,121330,11016,Wyatt Hill,19156,Imperial Beach,California,Southwest,2026-03-10,1,707,"Sport-100 Helmet, Red",Accessories,1,34.9900,0,34.9900,13.0863,21.9037
+75137,121331,30129,Marilyn Turner,38260,San Francisco,California,Southwest,2026-02-15,1,771,"Mountain-100 Silver, 38",Bikes,1,100.0,0.05,95.000,60.0,35.000
+75138,121332,30130,Kyle Rodriguez,38262,San Francisco,California,Southwest,2026-05-01,2,707,"Sport-100 Helmet, Red",Accessories,2,34.9900,0.05,66.481000,13.0863,40.308400
+75139,121333,11015,Chloe Young,38259,Austin,Texas,Southwest,2026-08-10,3,771,"Mountain-100 Silver, 38",Bikes,1,100.0,0.15,85.000,60.0,25.000
+75140,121334,30129,Marilyn Turner,38261,Austin,Texas,Southwest,2026-08-15,3,771,"Mountain-100 Silver, 38",Bikes,3,100.0,0.20,240.000,60.0,60.000

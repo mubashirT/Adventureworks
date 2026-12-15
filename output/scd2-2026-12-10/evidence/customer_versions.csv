@@ -1,0 +1,7 @@
+customer_id,customer_sk,full_name,city,state_province,effective_date,end_date,is_current
+11015,19155,Chloe Young,Burbank,California,0001-01-01,2026-07-01,0
+11015,38259,Chloe Young,Austin,Texas,2026-07-01,,1
+11016,19156,Wyatt Hill,Imperial Beach,California,0001-01-01,,1
+30129,38260,Marilyn Turner,San Francisco,California,0001-01-01,2026-07-01,0
+30129,38261,Marilyn Turner,Austin,Texas,2026-07-01,,1
+30130,38262,Kyle Rodriguez,San Francisco,California,0001-01-01,,1

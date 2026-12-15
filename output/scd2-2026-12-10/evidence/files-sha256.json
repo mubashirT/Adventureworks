@@ -1,0 +1,22 @@
+{
+  "README.txt": "8525c5527241ca7520ab2da9f815b1aaad49fa577097755196b19155a52ae7b5",
+  "after_facts.csv": "ad65600eafd33ad9235889fdad48e32bff54f9c28eebaf7cd19e00bab7540a80",
+  "after_totals.json": "fb0787d0188d742a51d05dc99c2dbcb455baef3e10301dfdc72a2244acd638ca",
+  "baseline_facts.csv": "fabce81d3d227f70fe9c8fa805b60ef157c13603ddd24da09e1770a327fb1930",
+  "baseline_totals.json": "3ad19e790f30d54355660325f2d2c6497c898d2e111d6ca254f92dc9f26a6425",
+  "changed_baseline_facts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "cohort_after.csv": "d06bb95d76a79bd1c95bb4785c946ab58f366c211f4eceeaaf6b67d816c61d9a",
+  "cohort_before.csv": "c85d837e277378fa4e63da94d2f68246dbadb7f0776dcd2662dfdb00347634bf",
+  "customer_comparison.csv": "571f88fae5dd5749275b4eb049bf029b027ab8bb2e01d85ec972be1cf09b1142",
+  "customer_versions.csv": "fe2fe709891a96c4fff5c25c8457380a229b898b481ffeabf337d4dc7d44a807",
+  "evidence.json": "eba21baf87c145212684ad83862983852c4fb550523fc84ea9ae34776dd11cdb",
+  "execution.json": "1385b1400709a0753d8940ac8c9f28700bfc97058944be00cc22927d8cfafe29",
+  "global_comparison.csv": "193b20a713f89f7bc6115bb71602b82ef7baab699efb4912562f6f7188df443f",
+  "regional_after.csv": "f2f7493e85955be11c9415b2534c1bb57d2ea71ebcfb5f5a380724965de9ae3c",
+  "regional_before.csv": "ba5f63e116f14065f41a37b7cdfe045936caece1a548f8a662fcb95b616eacdf",
+  "regional_comparison.csv": "f786efee27247fea82f10e84ff945484efa6455b2f4d3859212596b3700c0a92",
+  "report-queries.sql": "b039023d2ba6d304b69e6874f2c5b8ce2a35ec9ab55cc2a0e2fb8611d62bda12",
+  "staged_totals_before_partial.json": "3ad19e790f30d54355660325f2d2c6497c898d2e111d6ca254f92dc9f26a6425",
+  "test_sales.csv": "dc6422bc41631af1e196601f8edbddadbc6d106f2c0444fe7c15251838b36729",
+  "verification_checks.csv": "22217c1b8b37cc6ab7f9b825a9c0fe941cff6753ad13005df0a4f6b87580d92f"
+}

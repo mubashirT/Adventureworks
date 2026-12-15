@@ -6,6 +6,7 @@ attrs==26.1.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 click==8.5.1
+faker==40.69.0
 h11==0.16.0
 idna==3.20
 itsdangerous==2.2.0
@@ -30,8 +31,10 @@ python-multipart==0.0.34
 referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.9.1
+sqlparse==0.5.5
 starlette==1.10.0
 streamlit==1.67.0
+streamlit-ace==0.1.1
 typing-extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0

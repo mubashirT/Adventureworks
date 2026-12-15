@@ -31,7 +31,7 @@ def database_backend():
     return backend
 
 
-def open_sqlite(directory=None):
+def open_sqlite(directory=None, *, restrict=None):
     directory = Path(directory or ROOT / "sqlite").resolve()
     connection = sqlite3.connect(":memory:", uri=True)
     connection.create_function("regexp", 2, lambda pattern, text: int(re.search(pattern, text or "") is not None), deterministic=True)
@@ -41,11 +41,16 @@ def open_sqlite(directory=None):
             if not path.is_file():
                 raise ValueError("SQLite data is missing. Run uv run python scripts/export_sqlite.py locally and include sqlite/ when deploying.")
             connection.execute(f'ATTACH DATABASE ? AS "{schema}"', (path.as_uri() + "?mode=ro",))
+        star = directory / 'star.sqlite3'
+        if star.is_file():
+            connection.execute('ATTACH DATABASE ? AS star', (star.as_uri() + '?mode=ro',))
         connection.execute("PRAGMA query_only = ON")
         allowed = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE}
 
         def authorize(action, arg1, arg2, database, trigger):
             if action not in allowed or (action == sqlite3.SQLITE_FUNCTION and arg2 == "load_extension"):
+                return sqlite3.SQLITE_DENY
+            if restrict is not None and not restrict(action, arg1, arg2, database):
                 return sqlite3.SQLITE_DENY
             return sqlite3.SQLITE_OK
 
@@ -93,11 +98,14 @@ def unique_names(names):
     return result
 
 
-def run_query(sql):
+def run_query(sql, *, backend=None):
     if not sql.strip():
         raise ValueError("Enter a SQL query before running it.")
+    backend = database_backend() if backend is None else backend
+    if backend not in ("postgres", "sqlite"):
+        raise ValueError("DB_BACKEND must be postgres or sqlite.")
     start = perf_counter()
-    if database_backend() == "sqlite":
+    if backend == "sqlite":
         with closing(open_sqlite()) as connection:
             connection.set_progress_handler(lambda: int(perf_counter() - start > 30), 1000)
             cursor = connection.execute(sql)

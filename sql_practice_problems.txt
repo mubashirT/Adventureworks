@@ -1,0 +1,174 @@
+AdventureWorks SQL Practice Problems
+====================================
+
+Basic SQL: select, join, group by
+---------------------------------
+
+Question 1a · Sales order product details
+Display the Sales Order Number, Product Name, Product Sub Category Name, Product Category Name, Unit Price, Unit Price Discount, and Line Total. Display the result in the alphabetical order of products.
+
+Question 1b · Products and missing categories
+Display the ProductID, Product, ProductSubCategoryID, ProductSubCategory, ProductCategoryID, and Product Category. Display the result in the alphabetical order of products. Explain why you see NULLs in all columns except ProductID and Product.
+
+Question 2 · December 2023 subtotals
+Display Product Category, Order Date, and SubTotal in the month of December 2023. Order the result set in ascending order of Order Date.
+
+Question 3 · Exclude sales reasons
+Display the Sales Order ID, Sale Reason, Reason Type, ShipDate, SubTotal, Tax Amount, Freight, and Total Due for those orders which do not have Sale Reason Quality and Manufacturer.
+
+Question 4 · Discounts and product names
+List the products having DiscountPct less than or equal to 0.45. Exclude products starting with R. Arrange the products from Z to A.
+
+Question 5 · Regular expressions
+Find all the product names which have any special character or number (0-9) within their name using a regular expression.
+
+Question 6 · Highest tax rate
+Find the province which has the highest tax rate.
+
+Question 7 · Sales by category and territory
+Display total sales for each category for each territory.
+
+Question 8 · Sales by employee experience
+Find total sales for employees having work experience of less than 15 years, between 15 and 18 years, and greater than 18 years.
+Hint: Use the Hire Date column from the HR schema to calculate work experience.
+
+Question 9 · Average units sold
+List the average units sold for each category in the months of April 2023 and May 2023.
+
+Question 10a · Clothing versus bikes
+Find those months of 2023 for which products in Clothing have been sold less than products in Bikes (OrderQty). Also display the sales quantity for the Clothing category for those months.
+
+Question 10b · Shortened product names
+Truncate the product name to 10 characters and display the shortened name and the actual description of the products.
+
+Question 11 · Characters removed
+For Question 10b, also display the number of characters deleted for each product name.
+
+Question 12 · Married employee sales
+Find the total products sold by married employees aged between 40 and 50 in quarter 3 of 2023.
+
+Question 13 · Customers buying every category
+Find the count of customers who have purchased products from all the categories.
+
+Question 14 · Bikes and accessories sales share
+Find the total sales percentage for the Bikes and Accessories categories in June 2024.
+Hint: Use the "Line Total" column for sales.
+
+Question 15 · Category sales contribution
+Find the percentage contribution to total sales for all categories in quarter 2 of calendar year 2023, rounded to two decimal places. List the categories by their percentage contribution in decreasing order.
+Hint: Use the "Line Total" column for sales.
+
+Question 16 · Largest unit-sales range
+List the category for which the difference between the maximum and minimum units sold is greatest in 2023.
+
+Question 17 · Subcategory intersection
+List those subcategories from which products were sold in January 2023 and February 2024, with and without using INTERSECT, for the Clothing category.
+
+Question 18 · Least average sales by category
+Find the product in each category having the least average sales shares in 2023.
+
+
+Intermediate SQL: CTEs Window functions
+---------------------------------------
+
+Exercise 1: Customer spending with a CTE
+Use a CTE to add up how much each customer has spent. Show customers who spent more than $10,000.
+Tables: Sales.SalesOrderHeader
+Expected columns: CustomerID, TotalSpent
+Rule: Use one CTE to calculate total spending for each customer.
+Sort: TotalSpent descending.
+
+Exercise 2: Rank products by price
+Show the three highest price ranks in each product subcategory.
+Tables: Production.Product
+Expected columns: ProductSubcategoryID, ProductName, ListPrice, RankInSubcategory
+Rule: Use DENSE_RANK() on ListPrice, highest first. Keep ties and exclude products without a subcategory.
+Sort: ProductSubcategoryID ascending, RankInSubcategory ascending.
+
+Exercise 3: Look at the previous order
+For each customer, show each order amount and the amount of their previous order.
+Tables: Sales.SalesOrderHeader
+Expected columns: CustomerID, SalesOrderID, OrderDate, OrderAmount, PreviousOrderAmount
+Rule: Use LAG(). Sort each customer’s orders by OrderDate, then SalesOrderID. The first order has no previous amount.
+Sort: CustomerID ascending, OrderDate ascending, SalesOrderID ascending.
+
+Exercise 4: Product stock with a CTE
+Use a CTE to total the stock for each product across all locations. Join it to Product to show the product name.
+Tables: Production.ProductInventory, Production.Product
+Expected columns: ProductID, ProductName, TotalStock
+Rule: Show products that have inventory records.
+Sort: TotalStock descending.
+
+Exercise 5: Running total of vacation hours
+List current employees in hire-date order. Show their vacation hours and a running total of vacation hours.
+Tables: HumanResources.Employee
+Expected columns: EmployeeID, HireDate, VacationHours, RunningVacationHours
+Rule: Include CurrentFlag = true. Use SUM() OVER with a ROWS frame. Break hire-date ties with BusinessEntityID.
+Sort: HireDate ascending, EmployeeID ascending.
+
+Exercise 6: Compare orders with the customer average
+Show each order amount next to the average order amount for that customer.
+Tables: Sales.SalesOrderHeader
+Expected columns: CustomerID, SalesOrderID, OrderAmount, AverageCustomerOrderAmount
+Rule: Use AVG() OVER with PARTITION BY CustomerID.
+Sort: CustomerID ascending, SalesOrderID ascending.
+
+
+Business Questions
+------------------
+
+Exercise 1: Sales with and without discounts
+Compare discounted order lines with full-price order lines. Show the number of lines and total sales for each group.
+Tables: Sales.SalesOrderDetail
+Expected columns: PricingTier, OrderLineCount, TotalSales
+Rule: A line is discounted when UnitPriceDiscount > 0. Use LineTotal for sales.
+Sort: PricingTier ascending.
+
+Exercise 2: Our top 10 customers
+Which 10 customers have spent the most? Show their customer ID, number of orders, and total spending.
+Tables: Sales.SalesOrderHeader
+Expected columns: CustomerID, TotalOrders, TotalSpent
+Rule: Use SubTotal for spending.
+Sort: TotalSpent descending.
+
+Exercise 3: Customers who ordered again
+Find customers who have placed more than one order. Show their customer ID and order count.
+Tables: Sales.SalesOrderHeader
+Expected columns: CustomerID, OrderCount
+Rule: Count orders even if they were placed on the same date.
+Sort: OrderCount descending.
+
+Exercise 4: Sales by salesperson
+How much has each salesperson sold? Show the salesperson ID and total sales.
+Tables: Sales.SalesOrderHeader
+Expected columns: SalesPersonID, TotalSales
+Rule: Use SubTotal. Leave out orders with no SalesPersonID.
+Sort: TotalSales descending.
+
+Exercise 5: Orders from each vendor
+How many purchase orders have we placed with each vendor? Show the vendor name and order count.
+Tables: Purchasing.PurchaseOrderHeader, Purchasing.Vendor
+Expected columns: VendorName, PurchaseOrderCount
+Rule: Count each purchase order once.
+Sort: PurchaseOrderCount descending.
+
+Exercise 6: Online and reseller sales
+Compare online orders with reseller orders. Show the number of orders and total sales for each channel.
+Tables: Sales.SalesOrderHeader
+Expected columns: SalesChannel, OrderCount, TotalSales
+Rule: OnlineOrderFlag = true means Online; false means Reseller. Use SubTotal for sales.
+Sort: SalesChannel ascending.
+
+Exercise 7: Monthly sales
+Show the number of orders and total sales for each year and month in the data.
+Tables: Sales.SalesOrderHeader
+Expected columns: OrderYear, OrderMonth, OrderCount, TotalSales
+Rule: Use OrderDate for the year and month, and SubTotal for sales.
+Sort: OrderYear ascending, OrderMonth ascending.
+
+Exercise 8: Common scrap reasons
+Which scrap reasons account for the most scrapped units? Show each reason and its total scrapped quantity.
+Tables: Production.WorkOrder, Production.ScrapReason
+Expected columns: ScrapReason, TotalScrappedUnits
+Rule: Include work orders with ScrappedQty > 0 and a recorded scrap reason.
+Sort: TotalScrappedUnits descending.

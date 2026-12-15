@@ -1,0 +1,5 @@
+customer_id,full_name,state_province,year,quarter,category,sales_lines,units,revenue,cost,gross_profit
+11015,Chloe Young,California,2024,2,Accessories,2,2,180.98000000,67.6865,113.29350000
+11015,Chloe Young,California,2024,2,Bikes,1,1,2319.99000000,1265.6195,1054.37050000
+11016,Wyatt Hill,California,2024,3,Accessories,2,2,37.29000000,13.9465,23.34350000
+11016,Wyatt Hill,California,2024,3,Bikes,1,1,2294.99000000,1251.9813,1043.00870000

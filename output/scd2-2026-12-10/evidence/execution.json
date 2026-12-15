@@ -1,0 +1,264 @@
+{
+  "started_at": "2026-12-10T11:43:50.784234+05:00",
+  "database": "adventureworks",
+  "backend": "postgres",
+  "actions": [
+    {
+      "action": "source_before",
+      "at": "2026-12-10T06:43:50.878536+00:00",
+      "result": {
+        "customers": 19830,
+        "orders": 31476,
+        "order_lines": 121328
+      }
+    },
+    {
+      "action": "full_load",
+      "at": "2026-12-10T06:44:05.594815+00:00",
+      "result": {
+        "mode": "full",
+        "inserted": 60409,
+        "updated": 0,
+        "customer_versions_added": 19129,
+        "tables": {
+          "factinternetsales": 60409,
+          "dimcustomer": 19129,
+          "dimproduct": 504,
+          "dimterritory": 11,
+          "dimdate": 1125
+        }
+      }
+    },
+    {
+      "action": "selected_existing_customers",
+      "at": "2026-12-10T06:44:06.601647+00:00",
+      "result": [
+        {
+          "customer_id": 11015,
+          "full_name": "Chloe Young",
+          "city": "Burbank",
+          "state_province": "California",
+          "last_sale": "2024-06-19T00:00:00"
+        },
+        {
+          "customer_id": 11016,
+          "full_name": "Wyatt Hill",
+          "city": "Imperial Beach",
+          "state_province": "California",
+          "last_sale": "2024-07-11T00:00:00"
+        }
+      ]
+    },
+    {
+      "action": "products_used",
+      "at": "2026-12-10T06:44:06.610591+00:00",
+      "result": [
+        {
+          "productid": 771,
+          "name": "Mountain-100 Silver, 38",
+          "listprice": "100.0",
+          "standardcost": "60.0"
+        },
+        {
+          "productid": 707,
+          "name": "Sport-100 Helmet, Red",
+          "listprice": "34.9900",
+          "standardcost": "13.0863"
+        }
+      ]
+    },
+    {
+      "action": "create_new_customers",
+      "at": "2026-12-10T06:44:06.809277+00:00",
+      "result": {
+        "customers": 2,
+        "orders": 0,
+        "order_lines": 0,
+        "customer_ids": [
+          30129,
+          30130
+        ],
+        "order_ids": [],
+        "order_date": "2026-12-10"
+      }
+    },
+    {
+      "action": "sale",
+      "at": "2026-12-10T06:44:06.854821+00:00",
+      "result": {
+        "customer_id": 11015,
+        "order_id": 75135,
+        "product_id": 771,
+        "order_date": "2026-02-10",
+        "state_province": "California",
+        "revenue": "180.000",
+        "standard_cost": "60.0",
+        "gross_profit": "60.000",
+        "quantity": 2,
+        "discount": "0.10",
+        "label": "Existing customer, before move"
+      }
+    },
+    {
+      "action": "sale",
+      "at": "2026-12-10T06:44:06.880916+00:00",
+      "result": {
+        "customer_id": 11016,
+        "order_id": 75136,
+        "product_id": 707,
+        "order_date": "2026-03-10",
+        "state_province": "California",
+        "revenue": "34.9900",
+        "standard_cost": "13.0863",
+        "gross_profit": "21.9037",
+        "quantity": 1,
+        "discount": "0",
+        "label": "Existing customer, no move"
+      }
+    },
+    {
+      "action": "sale",
+      "at": "2026-12-10T06:44:06.907980+00:00",
+      "result": {
+        "customer_id": 30129,
+        "order_id": 75137,
+        "product_id": 771,
+        "order_date": "2026-02-15",
+        "state_province": "California",
+        "revenue": "95.000",
+        "standard_cost": "60.0",
+        "gross_profit": "35.000",
+        "quantity": 1,
+        "discount": "0.05",
+        "label": "New customer, before move"
+      }
+    },
+    {
+      "action": "sale",
+      "at": "2026-12-10T06:44:06.931369+00:00",
+      "result": {
+        "customer_id": 30130,
+        "order_id": 75138,
+        "product_id": 707,
+        "order_date": "2026-05-01",
+        "state_province": "California",
+        "revenue": "66.481000",
+        "standard_cost": "13.0863",
+        "gross_profit": "40.308400",
+        "quantity": 2,
+        "discount": "0.05",
+        "label": "New customer, no move"
+      }
+    },
+    {
+      "action": "move",
+      "at": "2026-12-10T06:44:06.953009+00:00",
+      "result": {
+        "customer_id": 11015,
+        "effective_date": "2026-07-01",
+        "address_id": 32522,
+        "city": "Austin",
+        "state_province": "Texas",
+        "territory_id": 4
+      }
+    },
+    {
+      "action": "move",
+      "at": "2026-12-10T06:44:06.972403+00:00",
+      "result": {
+        "customer_id": 30129,
+        "effective_date": "2026-07-01",
+        "address_id": 32523,
+        "city": "Austin",
+        "state_province": "Texas",
+        "territory_id": 4
+      }
+    },
+    {
+      "action": "sale",
+      "at": "2026-12-10T06:44:06.998857+00:00",
+      "result": {
+        "customer_id": 11015,
+        "order_id": 75139,
+        "product_id": 771,
+        "order_date": "2026-08-10",
+        "state_province": "Texas",
+        "revenue": "85.000",
+        "standard_cost": "60.0",
+        "gross_profit": "25.000",
+        "quantity": 1,
+        "discount": "0.15",
+        "label": "Existing customer, after move"
+      }
+    },
+    {
+      "action": "sale",
+      "at": "2026-12-10T06:44:07.023956+00:00",
+      "result": {
+        "customer_id": 30129,
+        "order_id": 75140,
+        "product_id": 771,
+        "order_date": "2026-08-15",
+        "state_province": "Texas",
+        "revenue": "240.000",
+        "standard_cost": "60.0",
+        "gross_profit": "60.000",
+        "quantity": 3,
+        "discount": "0.20",
+        "label": "New customer, after move"
+      }
+    },
+    {
+      "action": "source_after_staging",
+      "at": "2026-12-10T06:44:07.068864+00:00",
+      "result": {
+        "customers": 19832,
+        "orders": 31482,
+        "order_lines": 121334
+      }
+    },
+    {
+      "action": "partial_load",
+      "at": "2026-12-10T06:44:07.473345+00:00",
+      "result": {
+        "mode": "partial",
+        "inserted": 6,
+        "updated": 11,
+        "customer_versions_added": 4,
+        "tables": {
+          "factinternetsales": 60415,
+          "dimcustomer": 19133,
+          "dimproduct": 504,
+          "dimterritory": 11,
+          "dimdate": 1131
+        }
+      }
+    },
+    {
+      "action": "idempotence_partial_reload",
+      "at": "2026-12-10T06:44:08.752147+00:00",
+      "result": {
+        "mode": "partial",
+        "inserted": 0,
+        "updated": 17,
+        "customer_versions_added": 0,
+        "tables": {
+          "factinternetsales": 60415,
+          "dimcustomer": 19133,
+          "dimproduct": 504,
+          "dimterritory": 11,
+          "dimdate": 1131
+        }
+      }
+    },
+    {
+      "action": "validation_complete",
+      "at": "2026-12-10T06:44:10.042510+00:00",
+      "result": {
+        "passed": true,
+        "checks": 24,
+        "failed_checks": []
+      }
+    }
+  ]
+}

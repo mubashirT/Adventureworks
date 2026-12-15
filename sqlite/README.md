@@ -15,3 +15,9 @@ uv run python scripts/export_sqlite.py
 ```
 
 The exporter uses a consistent read-only PostgreSQL transaction and stages and verifies all files before replacing the snapshot. Do not refresh it while serving SQLite queries. Commit the regenerated files and manifest together. Local PostgreSQL changes do not automatically appear in this snapshot.
+
+The optional **Week 2: Dimensional Modeling → Data management** page now opens dedicated write connections
+for Faker source inserts and full/partial star loads. Practice SQL queries remain read-only.
+Star tables live in a generated `star.sqlite3` file, attached as `star` when present.
+Source inserts change these snapshot files and invalidate the original manifest counts/hashes.
+See [data management](../docs/data-management.md) for disposable-copy CLI examples and storage limits.

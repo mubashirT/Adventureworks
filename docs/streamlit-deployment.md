@@ -16,7 +16,7 @@ Open port 8502. The caption should read **Database: SQLite**. Queries should use
 
 ## Deploy
 
-1. Push this repository to a GitHub repository you control. Include `app.py`, `questions.py`, `query_runner.py`, `sql_compatibility.py`, `solutions.py`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.streamlit/config.toml`, and **all files in `sqlite/`**. Keep `.env`, `.venv/`, and `.streamlit/secrets.toml` out of Git. The raw Microsoft CSV files under ignored `data/` are not needed for hosting.
+1. Push this repository to a GitHub repository you control. Include `app.py`, `reading.py`, `questions.py`, `query_runner.py`, `sql_compatibility.py`, `solutions.py`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.streamlit/config.toml`, `assets/`, and **all files in `sqlite/`**. Keep `.env`, `.venv/`, and `.streamlit/secrets.toml` out of Git. The raw Microsoft CSV files under ignored `data/` are not needed for hosting.
 2. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app, select your GitHub repository and branch, and set the entrypoint to **`app.py`**. Choose **Python 3.13** in Advanced settings.
 3. Set the following in the app's Advanced settings / Secrets, then deploy:
 
@@ -36,3 +36,11 @@ The committed Streamlit config does not pin an address or port; Community Cloud 
 - The hosted app keeps the existing 1,000-row display limit and 30-second query timeout.
 
 Official references: [deploying an app](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [including local files](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization), and [local file persistence limitations](https://docs.streamlit.io/develop/concepts/connections/connecting-to-data).
+
+## Data management storage
+
+**Week 2: Dimensional Modeling → Data management** supports Faker source inserts and star-schema loads for
+both backends. SQLite management needs a writable snapshot directory; generated source
+and star data on ephemeral hosting can disappear on restart or redeploy. PostgreSQL
+management uses the configured role with write and schema-creation privileges.
+See [data management](data-management.md) for load semantics and CLI commands.

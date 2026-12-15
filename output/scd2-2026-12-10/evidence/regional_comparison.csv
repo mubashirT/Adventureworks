@@ -1,0 +1,5 @@
+state_province,territory_name,year,quarter,category,before_revenue,after_revenue,delta_revenue,before_cost,after_cost,delta_cost,before_gross_profit,after_gross_profit,delta_gross_profit
+California,Southwest,2026,1,Accessories,0,34.9900,34.9900,0,13.0863,13.0863,0,21.9037,21.9037
+California,Southwest,2026,1,Bikes,0,275.000,275.000,0,180.0,180.0,0,95.000,95.000
+California,Southwest,2026,2,Accessories,0,66.481000,66.481000,0,26.1726,26.1726,0,40.308400,40.308400
+Texas,Southwest,2026,3,Bikes,0,325.000,325.000,0,240.0,240.0,0,85.000,85.000

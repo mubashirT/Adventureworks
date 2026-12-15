@@ -1,0 +1,11 @@
+{
+  "fact_rows": 60415,
+  "orders": 27676,
+  "customers_with_sales": 18496,
+  "units": 60440,
+  "revenue": "29473705.05170000",
+  "cost": "17347475.1092",
+  "gross_profit": "12126229.94250000",
+  "customer_versions": 19133,
+  "distinct_customers": 19131
+}
